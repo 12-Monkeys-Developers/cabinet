@@ -224,7 +224,8 @@
       "comedienPasEsprit": "Le comédien n'est pas un esprit.",
       "comedienPasDansCabinet": "Le comédien n'est pas dans le cabinet.",
       "comedienJardin": "Le comédien est dans le jardin.",
-      "cabinetInexistant": "Le cabinet n'existe pas."
+      "cabinetInexistant": "Le cabinet n'existe pas.",
+      "cabinetDroits": "Vous devez avoir les droits sur le Cabinet pour déplacer cet esprit."
     },
     "SETTINGS": {
       "appComedien": {

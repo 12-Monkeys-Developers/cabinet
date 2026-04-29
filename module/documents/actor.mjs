@@ -288,7 +288,7 @@ export default class CabinetActor extends Actor {
     if (!newPosition) {
       // Il n'est pas comédien ou c'est un déplacement forcé par le MJ depuis le cabinet
       if (!this.system.comedien || forcer) {
-        cabinet.deplacerEsprit(this.id, oldPosition, null);
+        await cabinet.deplacerEsprit(this.id, oldPosition, null);
         // Si c'est le comédien, il ne l'est plus
         if (this.system.comedien) cabinet.majComedien(null);
         return await this.update({ "system.positionArbre": "jardin" });
@@ -302,7 +302,7 @@ export default class CabinetActor extends Actor {
     } else {
       destPosition = newPosition;
     }
-    cabinet.deplacerEsprit(this.id, oldPosition, destPosition);
+    await cabinet.deplacerEsprit(this.id, oldPosition, destPosition);
     await this.update({ "system.positionArbre": destPosition });
   }
 
