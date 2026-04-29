@@ -66,7 +66,7 @@ export default class StandardCheckDialog extends Dialog {
       //difficulty: this._getDifficulty(data.diff),
       //difficulties: Object.entries(SYSTEM.dice.checkDifficulties).map(d => ({dc: d[0], label: `${d[1]} (DC ${d[0]})`})),
       isGM: game.user.isGM,
-      rollModes: CONFIG.Dice.rollModes,
+      rollModes: CONFIG.ChatMessage.modes,
       difficultes: SYSTEM.DIFFICULTES,
       aspects: SYSTEM.ASPECTS,
       qualites: SYSTEM.QUALITES,
@@ -169,7 +169,7 @@ export default class StandardCheckDialog extends Dialog {
    */
   _onSubmit(html) {
     const form = html.querySelector("form")
-    const fd = new FormDataExtended(form)
+    const fd = new foundry.applications.ux.FormDataExtended(form)
     this.roll.initialize(fd.object)
     return this.roll
   }

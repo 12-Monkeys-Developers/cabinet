@@ -81,54 +81,54 @@ export default class CabinetSheet extends CabinetActorSheet {
   _getMembreEntryContextOptions() {
     return [
       {
-        name: `Aller dans son Jardin Secret`,
+        label: `Aller dans son Jardin Secret`,
         icon: `<i class="fa-regular fa-face-clouds"></i>`,
-        condition: (li) => {
+        visible: (li) => {
           const actorId = li.dataset.actorId
           const actor = game.actors.get(actorId)
           if (!actor) return false
           return !actor.system.jardin
         },
-        callback: (li) => {
-          const actorId = li.dataset.actorId
+        onClick: (event, target) => {
+          const actorId = target.dataset.actorId
           this._onAllerJardin(actorId)
         },
       },
       {
-        name: `Revenir dans le cabinet`,
+        label: `Revenir dans le cabinet`,
         icon: `<i class="fa-regular fa-loveseat"></i>`,
-        condition: (li) => {
+        visible: (li) => {
           const actorId = li.dataset.actorId
           const actor = game.actors.get(actorId)
           if (!actor) return false
           return actor.system.jardin
         },
-        callback: (li) => {
-          const actorId = li.dataset.actorId
+        onClick: (event, target) => {
+          const actorId = target.dataset.actorId
           this._onQuitterJardin(actorId)
         },
       },
       {
-        name: `Nommer comédien`,
+        label: `Nommer comédien`,
         icon: `<i class="fa-solid fa-person-simple"></i>`,
-        condition: (li) => {
+        visible: (li) => {
           const actorId = li.dataset.actorId
           const actor = game.actors.get(actorId)
           if (!actor) return false
           return !actor.system.comedien
         },
-        callback: (li) => {
-          const actorId = li.dataset.actorId
+        onClick: (event, target) => {
+          const actorId = target.dataset.actorId
           this._onNommerComedien(actorId)
         },
       },
       {
-        name: `Enlever`,
+        label: `Enlever`,
         icon: `<i class="fa-solid fa-trash"></i>`,
-        condition: true,
-        callback: (li) => {
-          const actorPosition = li.dataset.index
-          const actorId = li.dataset.actorId
+        visible: true,
+        onClick: (event, target) => {
+          const actorPosition = target.dataset.index
+          const actorId = target.dataset.actorId
           const actor = game.actors.get(actorId)
           if (!actor) return false
           this._onEnleverMembre(actorId, actorPosition)
@@ -145,21 +145,21 @@ export default class CabinetSheet extends CabinetActorSheet {
   _getCorpsEntryContextOptions() {
     return [
       {
-        name: `Inconscience`,
+        label: `Inconscience`,
         icon: `<i class="fa-regular fa-face-clouds"></i>`,
-        condition: (li) => {
+        visible: (li) => {
           return this.actor.system.corps ? true : false
         },
-        callback: (li) => {
+        onClick: (event, target) => {
           this._endormirCorps()
         },
       },
       {
-        name: `Enlever`,
+        label: `Enlever`,
         icon: `<i class="fa-solid fa-trash"></i>`,
-        condition: true,
-        callback: (li) => {
-          const actorId = li.dataset.actorId
+        visible: true,
+        onClick: (event, target) => {
+          const actorId = target.dataset.actorId
           this._enleverCorps(actorId)
         },
       },

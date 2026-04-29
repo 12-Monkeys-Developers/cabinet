@@ -41,92 +41,92 @@ export default class CabinetActorSheet extends foundry.appv1.sheets.ActorSheet {
   _getItemEntryContextOptions() {
     return [
       {
-        name: `Frapper`,
+        label: `Frapper`,
         icon: `<i class="fa-regular fa-hand-fist"></i>`,
-        condition: (li) => {
+        visible: (li) => {
           const itemId = li.dataset.itemId
           const item = this.actor.items.get(itemId)
           if (!item) return false
           return item.type === "arme" && item.system.estCorpsACorps && this.actor.type === "corps"
         },
-        callback: (li) => {
-          const armeId = li.dataset.itemId
+        onClick: (event, target) => {
+          const armeId = target.dataset.itemId
           this.actor.utiliserArme(armeId, "Frapper")
         },
       },
       {
-        name: `Se bagarrer`,
+        label: `Se bagarrer`,
         icon: `<i class="fa-regular fa-hand-back-fist"></i>`,
-        condition: (li) => {
+        visible: (li) => {
           const itemId = li.dataset.itemId
           const item = this.actor.items.get(itemId)
           if (!item) return false
           return item.type === "arme" && item.system.estCorpsACorps && this.actor.type === "corps"
         },
-        callback: (li) => {
-          const armeId = li.dataset.itemId
+        onClick: (event, target) => {
+          const armeId = target.dataset.itemId
           this.actor.utiliserArme(armeId, "Se bagarrer")
         },
       },
       {
-        name: `Tirer`,
+        label: `Tirer`,
         icon: `<i class="fa-solid fa-gun"></i>`,
-        condition: (li) => {
+        visible: (li) => {
           const itemId = li.dataset.itemId
           const item = this.actor.items.get(itemId)
           if (!item) return false
           return item.type === "arme" && item.system.estDistance && this.actor.type === "corps"
         },
-        callback: (li) => {
-          const armeId = li.dataset.itemId
+        onClick: (event, target) => {
+          const armeId = target.dataset.itemId
           this.actor.utiliserArme(armeId, "Tirer")
         },
       },
       {
-        name: `Lancer`,
+        label: `Lancer`,
         icon: `<i class="fa-regular fa-hand"></i>`,
-        condition: (li) => {
+        visible: (li) => {
           const itemId = li.dataset.itemId
           const item = this.actor.items.get(itemId)
           if (!item) return false
           return item.type === "arme" && item.system.estDistance && this.actor.type === "corps"
         },
-        callback: (li) => {
-          const armeId = li.dataset.itemId
+        onClick: (event, target) => {
+          const armeId = target.dataset.itemId
           this.actor.utiliserArme(armeId, "Lancer")
         },
       },
       {
-        name: `Calculer les dégâts`,
+        label: `Calculer les dégâts`,
         icon: `<i class="fa-solid fa-dice"></i>`,
-        condition: (li) => {
+        visible: (li) => {
           const itemId = li.dataset.itemId
           const item = this.actor.items.get(itemId)
           if (!item) return false
           return item.type === "arme"
         },
-        callback: async (li) => {
-          const armeId = li.dataset.itemId
+        onClick: async  (event, target) => {
+          const armeId = target.dataset.itemId
           const arme = this.actor.items.get(armeId)
           if (!arme) return false
           return this.actor.lancerDegats(armeId)
         },
       },
       {
-        name: `Détails`,
+        label: `Détails`,
         icon: `<i class="fa-regular fa-cogs"></i>`,
-        condition: true,
-        callback: (li) => {
-          const itemId = li.dataset.itemId
+        visible: true,
+        onClick: (event, target) => {
+          const itemId = target.dataset.itemId
           this._ouvrirItem(itemId)
         },
       },
       {
-        name: `Supprimer`,
+        label: `Supprimer`,
         icon: `<i class="fa-solid fa-trash"></i>`,
-        condition: true,
-        callback: (li) => {
-          const itemId = li.dataset.itemId
+        visible: true,
+        onClick: (event, target) => {
+          const itemId = target.dataset.itemId
           this._supprimerItem(itemId)
         },
       },
