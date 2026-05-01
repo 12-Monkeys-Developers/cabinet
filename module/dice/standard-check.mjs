@@ -273,7 +273,7 @@ export default class StandardCheck extends Roll {
 
   /** @inheritdoc */
   async toMessage(messageData, options = {}) {
-    options.rollMode = options.rollMode || this.data.rollMode;
+    options.messageMode = options.messageMode || this.data.rollMode;
     messageData.content ||= "";
     let resChatMessage = await super.toMessage(messageData, options);
     if (this.data.reRollEmbellie) {

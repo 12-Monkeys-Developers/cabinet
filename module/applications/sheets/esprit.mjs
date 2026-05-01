@@ -170,31 +170,31 @@ export default class EspritSheet extends CabinetActorSheet {
   _getEntryContextOptions() {
     return [
       {
-        name: `Aller dans mon Jardin Secret`,
+        label: `Aller dans mon Jardin Secret`,
         icon: `<i class="fa-regular fa-face-clouds"></i>`,
-        condition: () => {
+        visible: () => {
           if (!this.actor.system.estDansCabinet) return false;
           return !this.actor.system.jardin;
         },
-        callback: () => this._onAllerJardin(),
+        onClick: () => this._onAllerJardin(),
       },
       {
-        name: `Revenir dans le cabinet`,
+        label: `Revenir dans le cabinet`,
         icon: `<i class="fa-regular fa-loveseat"></i>`,
-        condition: () => {
+        visible: () => {
           if (!this.actor.system.estDansCabinet) return false;
           return this.actor.system.jardin;
         },
-        callback: () => this._onQuitterJardin(),
+        onClick: () => this._onQuitterJardin(),
       },
       {
-        name: `Demander le contrôle`,
+        label: `Demander le contrôle`,
         icon: `<i class="fa-solid fa-person-simple"></i>`,
-        condition: () => {
+        visible: () => {
           if (!this.actor.system.estDansCabinet) return false;
           return !this.actor.system.comedien;
         },
-        callback: () => this._devenirComedien(),
+        onClick: () => this._devenirComedien(),
       },
     ];
   }

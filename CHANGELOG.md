@@ -1,3 +1,6 @@
+3.0.0
+- bug position dans l'arbre de vie
+
 2.1.0
 - bug position dans l'arbre de vie
 - dernière version compatible v13
