@@ -1,26 +1,29 @@
+import { SYSTEM } from "../../config/system.mjs"
 import CabinetItemSheet from "./item.mjs"
 
 export default class AcquisSheet extends CabinetItemSheet {
-  // TODO A passer en AppV2 avant Foundry V16
-  static _warnedAppV1 = true
-
-  static get defaultOptions() {
-    const options = super.defaultOptions
-    return Object.assign(options, {
-      height: 350,
-      width: 450,
+  static DEFAULT_OPTIONS = {
+    classes: ["acquis-sheet"],
+    position: {
+      height: 380,
+      width: 600,
+    },
+    window: {
       resizable: true,
-    })
-  }
-  /**
-   * Le type d'Item qu'affiche cette Sheet
-   * @type {string}
-   */
-  static itemType = "acquis"
+    },
+  };
+
+  static itemType = "acquis";
+
+  static PARTS = {
+    body: {
+      template: `systems/${SYSTEM.id}/templates/sheets/acquis.hbs`,
+    },
+  };
 
   /** @override */
-  async getData(options) {
-    const context = await super.getData(options)
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
 
     context.spheres = SYSTEM.SPHERES
     context.selectValeur = {
@@ -28,7 +31,7 @@ export default class AcquisSheet extends CabinetItemSheet {
       2: "2",
       3: "3",
     }
-    context.descriptionhtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.item.system.description, { async: false })
+    context.descriptionHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.item.system.description, { async: false })
     return context
   }
 }

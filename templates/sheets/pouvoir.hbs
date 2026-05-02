@@ -1,49 +1,47 @@
-<form class="{{cssClass}} flexrow" autocomplete="off">
-  {{!log "pouvoir" this}}
-  <div class="pouvoir-sheet">
-    <section class="sheet-body flexcol">
-      <div class="name-title">
-        <input name="name" type="text" value="{{item.name}}" />
-      </div>
-      <div class="ornementg">
-        <img src={{images.ornement_feuille}} />
-      </div>
-      <div class="pouvoir-content">
-        <div class="niveau-name">Niveau</div>
-        <div class="niveau-val">
-          <select name="system.niveau">
-            {{selectOptions selectNiveau selected=system.niveau}}
-          </select>
-        </div>
-        <div class="description-group">
-          <div class="description-name">Description</div>
-          <div class="description-val">
-            {{editor descriptionhtml target="system.description" button=true engine="prosemirror" owner=owner editable=editable}}
-          </div>
-        </div>
-        <div class="sphere-name">Sphère</div>
-        <div class="sphere-val">
-          <select name="system.sphere">
-            {{selectOptions spheres selected=system.sphere labelAttr="label"}}
-          </select>
-        </div>
-        <div class="perisprit-name">Périsprit</div>
-        <div class="perisprit-val">
-          <input class="level" type="number" name="system.perisprit" value="{{system.perisprit}}" />
-        </div>
-        <div class="controle-fields">
-          <label class="checkbox">Contrôle
-            <input type="checkbox" name="system.controle" {{checked system.controle}} />
-          </label></div>
-        <div class="auto-fields">
-          <label class="checkbox">Auto
-            <input type="checkbox" name="system.automatique" {{checked system.automatique}} />
-          </label>
-        </div>
-        <div class="imgsphere">
-          <img src="{{imgsphere}}" title="{{system.sphere}}" />
-        </div>
-      </div>
-    </section>
+<div class="sheet-body flexcol">
+  <div class="ornementg">
+    <img src={{images.ornement_feuille}} />
   </div>
-</form>
+  <div class="name-title">
+    {{formInput
+      fields.name
+      name="name"
+      value=item._source.name
+      placeholder=(localize "Name")
+      disabled=locked
+    }}
+  </div>
+  <div style="color:white;z-index: 2;">{{> "systems/cabinet/templates/sheets/parts/unlock-icon.hbs"}}</div>
+  <div class="pouvoir-content">
+    <div class="niveau-name">Niveau</div>
+    <div class="niveau-val">{{formGroup systemFields.niveau value=system.niveau disabled=locked}}
+    </div>
+    <div class="description-group">
+      <div class="description-name">Description</div>
+      <div class="description-val">
+      {{#if unlocked}}
+        {{formInput systemFields.description enriched=descriptionHTML value=system.description}}
+      {{else}}
+        {{{descriptionHTML}}}
+      {{/if}}
+    </div>
+  </div>
+  <div class="sphere-name">Sphère</div>
+  <div class="sphere-val">{{formGroup systemFields.sphere value=system.sphere sort=true blank="" disabled=locked}}</div>
+  <div class="perisprit-name">Périsprit</div>
+  <div class="perisprit-val">
+    <input class="level" type="number" name="system.perisprit" value="{{system.perisprit}}" />
+  </div>
+  <div class="controle-fields">
+    <label class="checkbox">Contrôle
+      {{formGroup systemFields.controle value=system.controle disabled=locked}}
+    </label></div>
+  <div class="auto-fields">
+    <label class="checkbox">Auto
+      {{formGroup systemFields.automatique value=system.automatique disabled=locked}}
+    </label>
+  </div>
+  <div class="imgsphere">
+    <img src="{{imgsphere}}" title="{{system.sphere}}" />
+  </div>
+</div>

@@ -1,7 +1,11 @@
 .armure-sheet {
-  background-color: white;
   font-family: "arrusbt";
   font-weight: bold;
+  color: black;
+  .window-content {
+  background-color: #f6f5ee;
+    backdrop-filter: none;
+  }
   .name-title {
     display: flex;
     flex-direction: row;
@@ -13,6 +17,7 @@
       margin-top: 20px;
       margin-left: 20px;
       color: #497180;
+      background: rgba(0, 0, 0, 0.2);
     }
     img {
       border: 0px;
@@ -51,14 +56,14 @@
 
   .armure-grid {
     background: var(--background_sante_armure);
-    background-position: 40% 20%;
-    background-size: 34%;
-    margin-left: 30px;
+    background-position: 50% 20%;
+    background-size: 40%;
+    margin-left: 20px;
     display: grid;
-    grid-template-columns: repeat(3, 100px);
+    grid-template-columns: repeat(3, 90px);
     grid-template-rows: 1fr 1fr 1fr 1fr;
-    gap: 5px;
-    min-height: 330px;
+    gap: 10px;
+    min-height: 400px;
 
     > div > label:first-child {
       font-family: "arrusbt";
@@ -71,12 +76,13 @@
     .sante-protection {
       display: flex;
       input {
-        width: 25px;
+        width: 2em;
+        background: rgba(0, 0, 0, 0.2);
+        color: black;
       }
       text-align: center;
       justify-content: center;
       align-items: center;
-      padding-top: 10px;
       font-family: "arrusbt";
       font-weight: bold;
       color: #497180;

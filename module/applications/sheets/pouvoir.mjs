@@ -1,41 +1,38 @@
+import { SYSTEM } from "../../config/system.mjs"
 import CabinetItemSheet from "./item.mjs"
-
 export default class PouvoirSheet extends CabinetItemSheet {
-  // TODO A passer en AppV2 avant Foundry V16
-  static _warnedAppV1 = true
-
+  static DEFAULT_OPTIONS = {
+    classes: ["pouvoir-sheet"],
+    position: {
+      width: 500,
+      height: 500,
+    },
+  };
   /**
    * Le type d'Item qu'affiche cette Sheet
    * @type {string}
    */
-  static itemType = "pouvoir"
+  static itemType = "pouvoir";
 
-  static get defaultOptions() {
-    const options = super.defaultOptions
-    return Object.assign(options, {
-      width: 500,
-      height: 500,
-      classes: [SYSTEM.id, "sheet", "item", this.itemType],
-      template: `systems/${SYSTEM.id}/templates/sheets/${this.itemType}.hbs`,
-      resizable: false,
-      tabs: [],
-      scrollY: [],
-    })
-  }
+  static PARTS = {
+    body: {
+      template: `systems/${SYSTEM.id}/templates/sheets/pouvoir.hbs`,
+    },
+  };
 
   /** @override */
-  async getData(options) {
-    const context = await super.getData(options)
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
 
-    context.descriptionhtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.item.system.description, { async: false })
-    context.spheres = SYSTEM.SPHERES
-    context.imgsphere = SYSTEM.IMAGES[this.item.system.sphere + "_logo"]
+    context.descriptionHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.item.system.description, { async: false });
+    context.spheres = SYSTEM.SPHERES;
+    context.imgsphere = SYSTEM.IMAGES[this.item.system.sphere + "_logo"];
     context.selectNiveau = {
       1: "1",
       2: "2",
       3: "3",
-    }
+    };
 
-    return context
+    return context;
   }
 }

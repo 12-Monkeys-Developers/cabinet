@@ -1,8 +1,11 @@
 .acquis-sheet {
   background-color: white;
-  background: var(--background_acquis);
   font-family: "arrusbt";
   font-weight: bold;
+  color: black;
+  .window-content {
+    background: var(--background_acquis);
+  }
   .name-title {
     display: flex;
     flex-direction: row;
@@ -12,11 +15,12 @@
       text-align: left;
       border: 0px;
       margin-top: 10px;
-      margin-left : 10px;
+      margin-left: 10px;
       color: #497180;
+      background: rgba(0, 0, 0, 0.2);
     }
-    img{
-      border:0px;
+    img {
+      border: 0px;
       max-height: 50px;
     }
   }
@@ -34,23 +38,27 @@
     flex-direction: row;
     margin: 10px 0px;
     justify-content: center;
+    input {
+      background: rgba(0, 0, 0, 0.2);
+      color: black;
+    }
   }
-    .description-group {
-      display: flex;
-      flex-direction: column;
-      .editor {
-        min-height: 150px;
-      }
-      .editor-content {
-        min-height: 150px;
-        margin: 0px 5px;
-        font-weight: normal;
-      }
-      .prosemirror menu {
-        font-size: 0.8em;
-        li {
-          margin: 0px 0px;
-        }
+  .description-group {
+    display: flex;
+    flex-direction: column;
+    .editor {
+      min-height: 150px;
+    }
+    .editor-content {
+      min-height: 150px;
+      margin: 0px 5px;
+      font-weight: normal;
+    }
+    .prosemirror menu {
+      font-size: 0.8em;
+      li {
+        margin: 0px 0px;
       }
     }
   }
+}

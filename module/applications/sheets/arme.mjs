@@ -1,28 +1,34 @@
+import { SYSTEM } from "../../config/system.mjs"
 import CabinetItemSheet from "./item.mjs"
 
 export default class ArmeSheet extends CabinetItemSheet {
-  // TODO A passer en AppV2 avant Foundry V16
-  static _warnedAppV1 = true
-
-  static get defaultOptions() {
-    const options = super.defaultOptions
-    return Object.assign(options, {
+  static DEFAULT_OPTIONS = {
+    classes: ["arme-sheet"],
+    position: {
       height: 390,
       width: 550,
+    },
+    window: {
       resizable: true,
-    })
-  }
+    },
+  };
   /**
    * Le type d'Item qu'affiche cette Sheet
    * @type {string}
    */
-  static itemType = "arme"
+  static itemType = "arme";
+
+  static PARTS = {
+    body: {
+      template: `systems/${SYSTEM.id}/templates/sheets/arme.hbs`,
+    },
+  };
 
   /** @override */
-  async getData(options) {
-    const context = await super.getData(options)
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
 
-    context.descriptionhtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.item.system.description, { async: false })
+    context.descriptionHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.item.system.description, { async: false })
     context.selectPrecision = {
       "-2": "-2",
       "-1": "-1",

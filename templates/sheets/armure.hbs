@@ -1,85 +1,68 @@
-<form class="{{cssClass}}" autocomplete="off">
-  {{!log "armure" this}}
-  <div class="armure-sheet">
-    <div class="name-title">
-      <img src="{{item.img}}" data-edit="img" title="{{item.name}}" />
-      <input name="name" type="text" value="{{item.name}}" />
-    </div>
-    <div class="armure-content">
-      <div class="armure-grid">
-        <div class="sante-tete">
-          <label>Tête</label>
-          <div class="sante-protection">
-            <label for="protection-tete-input">Protection</label>
-            {{#if editable}}
-              {{numberInput system.tete name="system.tete" min=0}}
-            {{else}}
-              {{system.tete}}
-            {{/if}}
-          </div>
-        </div>
-        <div class="sante-bras-droit">
-          <label>Bras droit</label>
-          <div class="sante-protection">
-            <label for="protection-bras-droit-input">Protection</label>
-            {{#if editable}}
-              {{numberInput system.brasDroit name="system.brasDroit" min=0}}
-            {{else}}
-              {{system.brasDroit}}
-            {{/if}}
-          </div>
-        </div>
-        <div class="sante-bras-gauche">
-          <label>Bras gauche</label>
-          <div class="sante-protection">
-            <label for="protection-bras-gauche-input">Protection</label>
-            {{#if editable}}
-              {{numberInput system.brasGauche name="system.brasGauche" min=0}}
-            {{else}}
-              {{system.brasGauche}}
-            {{/if}}
-          </div>
-        </div>
-        <div class="sante-torse">
-          <label>Torse</label>
-          <div class="sante-protection">
-            <label for="protection-torse-input">Protection</label>
-            {{#if editable}}
-              {{numberInput system.torse name="system.torse" min=0}}
-            {{else}}
-              {{system.torse}}
-            {{/if}}
-          </div>
-        </div>
-        <div class="sante-jambe-droite">
-          <label>Jambe droite</label>
-          <div class="sante-protection">
-            <label for="protection-jambe-droite-input">Protection</label>
-            {{#if editable}}
-              {{numberInput system.jambeDroite name="system.jambeDroite" min=0}}
-            {{else}}
-              {{system.jambeDroite}}
-            {{/if}}
-          </div>
-        </div>
-        <div class="sante-jambe-gauche">
-          <label>Jambe gauche</label>
-          <div class="sante-protection">
-            <label for="protection-jambe-gauche-input">Protection</label>
-            {{#if editable}}
-              {{numberInput system.jambeGauche name="system.jambeGauche" min=0}}
-            {{else}}
-              {{system.jambeGauche}}
-            {{/if}}
-          </div>
+<div class="sheet-body flexcol">
+  {{> "systems/cabinet/templates/sheets/parts/unlock-icon.hbs"}}
+  <div class="name-title">
+    <img src="{{item.img}}" data-edit="img" title="{{item.name}}" />
+    {{formInput
+      fields.name
+      name="name"
+      value=item._source.name
+      placeholder=(localize "Name")
+      disabled=locked
+    }}  
+  </div>
+  <div class="armure-content">
+    <div class="armure-grid">
+      <div class="sante-tete">
+        <label>Tête</label>
+        <div class="sante-protection">
+          <label for="protection-tete-input">Protection</label>
+          {{formGroup systemFields.tete value=system.tete disabled=locked}}
         </div>
       </div>
-      <div class="description-group">
-        <div class="field-name">Description</div>
-        <div class="description-val">
-          {{editor descriptionhtml target="system.description" button=true engine="prosemirror" owner=owner editable=editable}}
+      <div class="sante-bras-droit">
+        <label>Bras droit</label>
+        <div class="sante-protection">
+          <label for="protection-bras-droit-input">Protection</label>
+          {{formGroup systemFields.brasDroit value=system.brasDroit disabled=locked}}
         </div>
+      </div>
+      <div class="sante-bras-gauche">
+        <label>Bras gauche</label>
+        <div class="sante-protection">
+          <label for="protection-bras-gauche-input">Protection</label>
+          {{formGroup systemFields.brasGauche value=system.brasGauche disabled=locked}}
+        </div>
+      </div>
+      <div class="sante-torse">
+        <label>Torse</label>
+        <div class="sante-protection">
+          <label for="protection-torse-input">Protection</label>
+          {{formGroup systemFields.torse value=system.torse disabled=locked}}
+        </div>
+      </div>
+      <div class="sante-jambe-droite">
+        <label>Jambe droite</label>
+        <div class="sante-protection">
+          <label for="protection-jambe-droite-input">Protection</label>
+          {{formGroup systemFields.jambeDroite value=system.jambeDroite disabled=locked}}
+        </div>
+      </div>
+      <div class="sante-jambe-gauche">
+        <label>Jambe gauche</label>
+        <div class="sante-protection">
+          <label for="protection-jambe-gauche-input">Protection</label>
+          {{formGroup systemFields.jambeGauche value=system.jambeGauche disabled=locked}}
+        </div>
+      </div>
+    </div>
+    <div class="description-group">
+      <div class="field-name">Description</div>
+      <div class="description-val">
+      {{#if unlocked}}
+        {{formInput systemFields.description enriched=descriptionHTML value=system.description}}
+      {{else}}
+        {{{descriptionHTML}}}
+      {{/if}}
       </div>
     </div>
   </div>
-</form>

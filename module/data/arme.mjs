@@ -5,7 +5,7 @@ export default class CabinetArme extends foundry.abstract.TypeDataModel {
     const schema = {};
 
     schema.description = new fields.HTMLField({ required: true, blank: true, textSearch: true });
-    schema.precision = new fields.NumberField({ ...requiredNullableInteger });
+    schema.precision = new fields.NumberField({ required: true, nullable: true, integer: true, initial: null, min:-2, max:3});
     schema.portee = new fields.NumberField({ ...requiredNullableInteger });
     schema.munitions = new fields.NumberField({ ...requiredNullableInteger });
     schema.degats = new fields.StringField({ required: true, nullable: false, initial: "2" });

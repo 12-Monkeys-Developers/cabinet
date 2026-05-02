@@ -7,7 +7,7 @@
   --background_cabinet_graces: none;
   --background_cabinet_grey: none;
   --background_corps: none;
-  --background_corruption: none;
+  --background_corruption: rgba(93, 95, 55, 0.8);
   --background_dialog: none;
   --background_esprit_header: none;
   --background_esprit_header: repeat url("/systems/cabinet/assets/images/sheets/esprit-header.webp");
@@ -33,9 +33,12 @@
 }
 .acquis-sheet {
   background-color: white;
-  background: var(--background_acquis);
   font-family: "arrusbt";
   font-weight: bold;
+  color: black;
+}
+.acquis-sheet .window-content {
+  background: var(--background_acquis);
 }
 .acquis-sheet .name-title {
   display: flex;
@@ -49,6 +52,7 @@
   margin-top: 10px;
   margin-left: 10px;
   color: #497180;
+  background: rgba(0, 0, 0, 0.2);
 }
 .acquis-sheet .name-title img {
   border: 0px;
@@ -68,6 +72,10 @@
   flex-direction: row;
   margin: 10px 0px;
   justify-content: center;
+}
+.acquis-sheet .valeur-group input {
+  background: rgba(0, 0, 0, 0.2);
+  color: black;
 }
 .acquis-sheet .description-group {
   display: flex;
@@ -89,12 +97,25 @@
 }
 .action-sheet {
   background-color: white;
+  background: var(--background_action);
   font-family: "arrusbt";
   font-weight: bold;
   color: black;
 }
-.action-sheet .sheet-body {
-  background: var(--background_action);
+.action-sheet .window-content {
+  backdrop-filter: none;
+}
+.action-sheet select {
+  font-family: "imfellfrenchcanon";
+  font-size: 1em;
+  color: #605347;
+  background: rgba(0, 0, 0, 0.05);
+}
+.action-sheet input[type="checkbox"] {
+  --checkbox-checked-color: rgba(0, 0, 0, 0.2);
+  --checkbox-disabled-color: rgba(0, 0, 0, 0.2);
+  --checkbox-background-color: rgba(0, 0, 0, 0.2);
+  --checkbox-checkmark-color: black;
 }
 .action-sheet .name-title input {
   font-family: "trajan";
@@ -123,6 +144,7 @@
   font-family: "imfellfrenchcanon";
   font-size: 1em;
   color: #605347;
+  background: rgba(0, 0, 0, 0.05);
 }
 .action-sheet .opposition-grid {
   display: grid;
@@ -141,11 +163,6 @@
 .action-sheet .opposition-grid .action-label {
   align-self: center;
   font-size: 3em;
-}
-.action-sheet .opposition-grid .action-val select {
-  font-family: "imfellfrenchcanon";
-  font-size: 1em;
-  color: #605347;
 }
 .action-sheet .editor {
   min-height: 150px;
@@ -175,9 +192,14 @@
   text-transform: uppercase;
 }
 .arme-sheet {
-  background: var(--background_arme);
   font-family: "arrusbt";
   font-weight: bold;
+  color: black;
+  background-color: #f6f5ee;
+}
+.arme-sheet .window-content {
+  background: var(--background_arme);
+  backdrop-filter: none;
 }
 .arme-sheet .name-title {
   display: flex;
@@ -192,6 +214,7 @@
   margin-top: 20px;
   margin-left: 10px;
   color: #497180;
+  background: rgba(0, 0, 0, 0.05);
 }
 .arme-sheet .name-title img {
   border: 0px;
@@ -202,18 +225,35 @@
   min-width: 500px;
   min-height: 260px;
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.arme-sheet .arme-content input[type="checkbox"] {
+  --checkbox-checked-color: rgba(0, 0, 0, 0.2);
+  --checkbox-disabled-color: rgba(0, 0, 0, 0.2);
+  --checkbox-background-color: rgba(0, 0, 0, 0.2);
+  --checkbox-checkmark-color: black;
+  align-items: center;
 }
 .arme-sheet .field-name {
   text-transform: uppercase;
   margin: 5px 10px;
   color: #497180;
+  text-align: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
 }
 .arme-sheet .field-name.description {
   text-align: center;
 }
 .arme-sheet input {
-  width: 2em;
+  width: 3em;
+  background: rgba(0, 0, 0, 0.05);
+  color: #497180;
+}
+.arme-sheet .input-large input {
+  width: 5em;
 }
 .arme-sheet .data-group {
   display: flex;
@@ -240,9 +280,13 @@
   margin: 0px 0px;
 }
 .armure-sheet {
-  background-color: white;
   font-family: "arrusbt";
   font-weight: bold;
+  color: black;
+}
+.armure-sheet .window-content {
+  background-color: #f6f5ee;
+  backdrop-filter: none;
 }
 .armure-sheet .name-title {
   display: flex;
@@ -256,6 +300,7 @@
   margin-top: 20px;
   margin-left: 20px;
   color: #497180;
+  background: rgba(0, 0, 0, 0.2);
 }
 .armure-sheet .name-title img {
   border: 0px;
@@ -292,14 +337,14 @@
 }
 .armure-sheet .armure-grid {
   background: var(--background_sante_armure);
-  background-position: 40% 20%;
-  background-size: 34%;
-  margin-left: 30px;
+  background-position: 50% 20%;
+  background-size: 40%;
+  margin-left: 20px;
   display: grid;
-  grid-template-columns: repeat(3, 100px);
+  grid-template-columns: repeat(3, 90px);
   grid-template-rows: 1fr 1fr 1fr 1fr;
-  gap: 5px;
-  min-height: 330px;
+  gap: 10px;
+  min-height: 400px;
 }
 .armure-sheet .armure-grid > div > label:first-child {
   font-family: "arrusbt";
@@ -313,13 +358,14 @@
   text-align: center;
   justify-content: center;
   align-items: center;
-  padding-top: 10px;
   font-family: "arrusbt";
   font-weight: bold;
   color: #497180;
 }
 .armure-sheet .armure-grid .sante-protection input {
-  width: 25px;
+  width: 2em;
+  background: rgba(0, 0, 0, 0.2);
+  color: black;
 }
 .armure-sheet .armure-grid .sante-protection label {
   padding-right: 10px;
@@ -1348,10 +1394,12 @@ i.logo_embellie {
   font-size: 2em;
 }
 .corruption-sheet {
-  background-color: white;
-  background: var(--background_corruption);
   font-family: "arrusbt";
   font-weight: bold;
+}
+.corruption-sheet .window-content {
+  background: var(--background_corruption);
+  backdrop-filter: none;
 }
 .corruption-sheet .name-title {
   display: flex;
@@ -1364,6 +1412,7 @@ i.logo_embellie {
   border: 0px;
   margin-top: 20px;
   color: #ab9192;
+  background: rgba(0, 0, 0, 0.2);
 }
 .corruption-sheet .name-title img {
   border: 0px;
@@ -1380,8 +1429,13 @@ i.logo_embellie {
   text-align: center;
   color: #d0e4d1;
 }
+.corruption-sheet .description-group .description-val {
+  backdrop-filter: blur(20px);
+}
 .corruption-sheet .description-group .editor {
   min-height: 235px;
+  background: rgba(0, 0, 0, 0.2);
+  color: black;
 }
 .corruption-sheet .description-group .editor-content {
   min-height: 235px;
@@ -2241,9 +2295,14 @@ i.logo_embellie {
   left: 300px;
 }
 .grace-sheet {
-  background: var(--background_cabinet_graces);
   font-family: "arrusbt";
   font-weight: bold;
+  color: black;
+  background-color: #f6f5ee;
+}
+.grace-sheet .window-content {
+  background: var(--background_cabinet_graces);
+  backdrop-filter: none;
 }
 .grace-sheet .name-title {
   display: flex;
@@ -2256,6 +2315,7 @@ i.logo_embellie {
   border: 0px;
   margin-top: 20px;
   color: #1d1c55;
+  background: rgba(0, 0, 0, 0.2);
 }
 .grace-sheet .name-title img {
   border: 0px;
@@ -2872,9 +2932,12 @@ i.logo_embellie {
 }
 .pouvoir-sheet {
   background-color: #1e1c18;
-  background: var(--background_pouvoir);
   font-family: "arrusbt";
   font-weight: bold;
+}
+.pouvoir-sheet .window-content {
+  background: var(--background_pouvoir);
+  backdrop-filter: none;
 }
 .pouvoir-sheet .name-title {
   position: relative;
@@ -2925,6 +2988,8 @@ i.logo_embellie {
 }
 .pouvoir-sheet .pouvoir-content .niveau-val input {
   width: 2em;
+  background: rgba(0, 0, 0, 0.05);
+  color: #497180;
 }
 .pouvoir-sheet .pouvoir-content .sphere-name {
   text-transform: uppercase;
@@ -2936,8 +3001,9 @@ i.logo_embellie {
   grid-row: 4 / 5;
   grid-column: 2 / 3;
 }
-.pouvoir-sheet .pouvoir-content .sphere-val input {
-  width: 8em;
+.pouvoir-sheet .pouvoir-content .sphere-val select {
+  background: rgba(0, 0, 0, 0.05);
+  color: #497180;
 }
 .pouvoir-sheet .pouvoir-content .perisprit-name {
   text-transform: uppercase;
@@ -2951,6 +3017,8 @@ i.logo_embellie {
 }
 .pouvoir-sheet .pouvoir-content .perisprit-val input {
   width: 2em;
+  background: rgba(0, 0, 0, 0.05);
+  color: #497180;
 }
 .pouvoir-sheet .pouvoir-content .description-group {
   display: flex;
@@ -2991,6 +3059,12 @@ i.logo_embellie {
   font-size: 0.7em;
   color: #497180;
   text-transform: uppercase;
+}
+.pouvoir-sheet .pouvoir-content .checkbox input[type="checkbox"] {
+  --checkbox-checked-color: rgba(0, 0, 0, 0.2);
+  --checkbox-disabled-color: rgba(0, 0, 0, 0.2);
+  --checkbox-background-color: rgba(0, 0, 0, 0.2);
+  --checkbox-checkmark-color: #497180;
 }
 .pouvoir-sheet .pouvoir-content .imgsphere {
   grid-row: 5 / 6;
@@ -3087,10 +3161,10 @@ i.logo_embellie {
 .cabinet .prosemirror menu li {
   margin: 0px 0px;
 }
-.scrollable {
+.cabinet-scrollable {
   padding-right: initial;
   scrollbar-gutter: auto;
 }
-.scrollable .window-content {
+.cabinet-scrollable .window-content {
   overflow-y: scroll;
 }

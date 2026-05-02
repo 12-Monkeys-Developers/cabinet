@@ -30,7 +30,7 @@
     },
     "Item": {
       "acquis": { "htmlFields": ["description"] },
-      "action": { "htmlFields": ["controle", "desastre"] },
+      "action": { "htmlFields": ["circonstances", "desastre"] },
       "arme": { "htmlFields": ["description"] },
       "armure": { "htmlFields": ["description"] },
       "corruption": { "htmlFields": ["description"] },
@@ -74,5 +74,10 @@
   "initiative": "",
   "manifest": "#{MANIFEST}#",
   "download": "#{DOWNLOAD}#",
+  "flags": {
+    "hotReload": {
+      "extensions": ["css", "hbs", "json"]
+    }
+  },
   "license": ""
 }

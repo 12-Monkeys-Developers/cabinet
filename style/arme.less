@@ -1,7 +1,12 @@
 .arme-sheet {
-  background: var(--background_arme);
   font-family: "arrusbt";
   font-weight: bold;
+  color: black;
+  background-color: #f6f5ee;
+  .window-content {
+    background: var(--background_arme);
+    backdrop-filter: none;
+  }
   .name-title {
     display: flex;
     flex-direction: row;
@@ -14,6 +19,7 @@
       margin-top: 20px;
       margin-left: 10px;
       color: #497180;
+      background: rgba(0, 0, 0, 0.05);
     }
     img {
       border: 0px;
@@ -25,18 +31,37 @@
     min-width: 500px;
     min-height: 260px;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
+    input[type="checkbox"] {
+      --checkbox-checked-color: rgba(0, 0, 0, 0.2);
+      --checkbox-disabled-color: rgba(0, 0, 0, 0.2);
+      --checkbox-background-color: rgba(0, 0, 0, 0.2);
+      --checkbox-checkmark-color: black;
+      align-items: center;
+    }
   }
   .field-name {
     text-transform: uppercase;
-    margin: 5px 10px;    
+    margin: 5px 10px;
     color: #497180;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
     &.description {
       text-align: center;
     }
   }
   input {
-    width: 2em;
+    width: 3em;
+    background: rgba(0, 0, 0, 0.05);
+    color: #497180;
+  }
+  .input-large {
+    input {
+      width: 5em;
+    }
   }
   .data-group {
     display: flex;

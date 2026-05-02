@@ -1,108 +1,98 @@
-<form class="{{cssClass}}" autocomplete="off">
-  {{!log "action" this}}
-
-  <div class="action-sheet">
-    {{! Sheet Body }}
-    <section class="sheet-body flexcol">
-      <div class="name-title">
-        <input name="name" type="text" value="{{item.name}}" />
-      </div>
-      <div class="action-grid">
-        <div class="action-label" style="grid-row: 1 / 3; grid-column: 1 / 2;"><i class="logo_action"></i></div>
-        <div class="action-val" style="grid-row: 1 / 2; grid-column: 2 / 3;">
-          <select name="system.qualite">
-            {{selectOptions qualites selected=system.qualite labelAttr="label" sort=true}}
-          </select>
-        </div>
-        <div class="action-val" style="grid-row: 2 / 3; grid-column: 2 / 3;">
-          <select name="system.qualiteAlt">
-            {{selectOptions qualites selected=system.qualiteAlt labelAttr="label" sort=true blank=""}}
-          </select>
-        </div>
-        <div class="action-label" style="grid-row: 1 / 3; grid-column: 3 / 4;">+</div>
-        <div class="action-val" style="grid-row: 1 / 2; grid-column: 4 / 5;">
-          <select name="system.aspect">
-            {{selectOptions aspects selected=system.aspect labelAttr="label" sort=true}}
-          </select>
-        </div>
-        <div class="action-val" style="grid-row: 2 / 3; grid-column: 4 / 5;">
-          <select name="system.aspectAlt">
-            {{selectOptions aspects selected=system.aspectAlt labelAttr="label" sort=true blank=""}}
-          </select>
-        </div>
-        <div class="action-label" style="grid-row: 1 / 3; grid-column: 5 / 6;">(+</div>
-        <div class="action-val" style="grid-row: 1 / 2; grid-column: 6 / 7;">
-          <select name="system.attribut">
-            {{selectOptions attributs selected=system.attribut labelAttr="label" sort=true blank=""}}
-          </select>
-        </div>
-        <div class="action-val" style="grid-row: 2 / 3; grid-column: 6 / 7;">
-          <select name="system.attributAlt">
-            {{selectOptions attributs selected=system.attributAlt labelAttr="label" sort=true blank=""}}
-          </select>
-        </div>
-        <div class="action-label" style="grid-row: 1 / 3; grid-column: 7 / 8;">)</div>
-      </div>
-      <div class="opposition-grid">
-        <div class="opp-label" style="grid-column: 1 / 2;">
-          <input type="checkbox" name="system.opposition" {{checked system.opposition}} />
-        </div>
-        <div class="opp-label" style="grid-column: 2 / 3;">
-          contre
-        </div>
-        {{#if system.opposition}}
-          <div class="action-val" style="grid-column: 3 / 4;">
-            <select name="system.oppositionAspect">
-              {{selectOptions aspects selected=system.oppositionAspect labelAttr="label" sort=true}}
-            </select>
-          </div>
-          <div class="action-label" style="grid-column: 4 / 5;">+</div>
-          <div class="action-val" style="grid-column: 5 / 6;">
-            <select name="system.oppositionAttribut">
-              {{selectOptions attributs selected=system.oppositionAttribut labelAttr="label" blank="" sort=true}}
-            </select>
-          </div>
-        {{/if}}
-      </div>
-      <div class="action-grid3">
-        <div class="actions-vert">
-          <div class="vert-name">Catégorie</div>
-          <div class="vert-name">
-            <select name="system.categorie">
-              {{selectOptions categories selected=system.categorie labelAttr="label" sort=false}}
-            </select>
-          </div>
-        </div>
-        <div class="actions-vert">
-          <div class="vert-name">Contrôle</div>
-          <div class="vert-name">
-            <input title="Comédien uniquement" type="checkbox" name="system.controle" {{checked system.controle}} />
-          </div>
-          {{#unless system.controle}}
-            <div class="vert-name">
-              <br />Votre Esprit n'a pas besoin d'avoir le contrôle pour tenter cette action.
-            </div>
-          {{/unless}}
-        </div>
-        <div class="actions-vert">
-          <div class="vert-name">Par défaut</div>
-          <div class="vert-name">
-            <input title="Ajoutée automatiquement à tout nouvel Esprit" type="checkbox" name="system.parDefaut" {{checked system.parDefaut}} />
-          </div>
-        </div>        
-      </div>
-      <div class="actions-vert">
-        <div class="vert-name">Circonstances</div>
-        <div class="form-fields">
-          {{editor circonstancesHtml target="system.circonstances" button=true owner=owner editable=editable}}
-        </div>
-      </div>
-      <div class="actions-vert">
-        <div class="vert-name">Désastre</div>
-        <div class="form-fields">
-          {{editor desastreHtml target="system.desastre" button=true owner=owner editable=editable}}
-        </div>
-      </div>
-    </section>
+<div class="sheet-body flexcol">
+  {{> "systems/cabinet/templates/sheets/parts/unlock-icon.hbs"}}
+  <div class="name-title">
+  {{formInput
+    fields.name
+    name="name"
+    value=item._source.name
+    placeholder=(localize "Name")
+    disabled=locked
+  }}
   </div>
-</form>
+  <div class="action-grid">
+    <div class="action-label" style="grid-row: 1 / 3; grid-column: 1 / 2;"><i class="logo_action"></i></div>
+    <div class="action-val" style="grid-row: 1 / 2; grid-column: 2 / 3;">
+      {{formGroup systemFields.qualite value=system.qualite sort=true disabled=locked}}
+    </div>
+    <div class="action-val" style="grid-row: 2 / 3; grid-column: 2 / 3;">
+      {{formGroup systemFields.qualiteAlt value=system.qualiteAlt sort=true blank="" disabled=locked}}
+    </div>
+    <div class="action-label" style="grid-row: 1 / 3; grid-column: 3 / 4;">+</div>
+    <div class="action-val" style="grid-row: 1 / 2; grid-column: 4 / 5;">
+      {{formGroup systemFields.aspect value=system.aspect sort=true disabled=locked}}
+    </div>
+    <div class="action-val" style="grid-row: 2 / 3; grid-column: 4 / 5;">
+      {{formGroup systemFields.aspectAlt value=system.aspectAlt sort=true blank="" disabled=locked}}
+    </div>
+    <div class="action-label" style="grid-row: 1 / 3; grid-column: 5 / 6;">(+</div>
+    <div class="action-val" style="grid-row: 1 / 2; grid-column: 6 / 7;">
+      {{formGroup systemFields.attribut value=system.attribut sort=true blank="" disabled=locked}}
+    </div>
+    <div class="action-val" style="grid-row: 2 / 3; grid-column: 6 / 7;">
+      {{formGroup systemFields.attributAlt value=system.attributAlt sort=true blank="" disabled=locked}}
+    </div>
+    <div class="action-label" style="grid-row: 1 / 3; grid-column: 7 / 8;">)</div>
+  </div>
+  <div class="opposition-grid">
+    <div class="opp-label" style="grid-column: 1 / 2;">
+      {{formGroup systemFields.opposition value=system.opposition disabled=locked}}
+    </div>
+    <div class="opp-label" style="grid-column: 2 / 3;">
+      contre
+    </div>
+    {{#if system.opposition}}
+      <div class="action-val" style="grid-column: 3 / 4;">
+      {{formGroup systemFields.oppositionAspect value=system.oppositionAspect disabled=locked}}
+      </div>
+      <div class="action-label" style="grid-column: 4 / 5;">+</div>
+      <div class="action-val" style="grid-column: 5 / 6;">
+      {{formGroup systemFields.oppositionAttribut value=system.oppositionAttribut sort=true blank="" disabled=locked}}
+      </div>
+    {{/if}}
+  </div>
+  <div class="action-grid3">
+    <div class="actions-vert">
+      <div class="vert-name">Catégorie</div>
+      <div class="vert-name">
+      {{formGroup systemFields.categorie value=system.categorie disabled=locked}}
+      </div>
+    </div>
+    <div class="actions-vert">
+      <div class="vert-name">Contrôle</div>
+      <div class="vert-name">
+      {{formGroup systemFields.controle value=system.controle disabled=locked}}
+      </div>
+      {{#unless system.controle}}
+        <div class="vert-name">
+          <br />Votre Esprit n'a pas besoin d'avoir le contrôle pour tenter cette action.
+        </div>
+      {{/unless}}
+    </div>
+    <div class="actions-vert">
+      <div class="vert-name">Par défaut</div>
+      <div class="vert-name">
+      {{formGroup systemFields.parDefaut value=system.parDefaut disabled=locked dataset=(object tooltip="Ajoutée automatiquement à tout nouvel Esprit") }}
+      </div>
+    </div>
+  </div>
+  <div class="actions-vert">
+    <div class="vert-name">Circonstances</div>
+    <div class="form-fields">
+      {{#if unlocked}}
+        {{formInput systemFields.circonstances enriched=circonstancesHTML value=system.circonstances}}
+      {{else}}
+        {{{circonstancesHTML}}}
+      {{/if}}
+    </div>
+  </div>
+  <div class="actions-vert">
+    <div class="vert-name">Désastre</div>
+    <div class="form-fields">
+      {{#if unlocked}}
+        {{formInput systemFields.desastre enriched=desastreHTML value=system.desastre}}
+      {{else}}
+        {{{desastreHTML}}}
+      {{/if}}
+    </div>
+  </div>
+</div>

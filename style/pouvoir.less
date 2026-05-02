@@ -1,6 +1,9 @@
 .pouvoir-sheet {
   background-color: #1e1c18;
-  background: var(--background_pouvoir);
+  .window-content {
+    background: var(--background_pouvoir);
+    backdrop-filter: none;
+  }
   font-family: "arrusbt";
   font-weight: bold;
   .name-title {
@@ -50,6 +53,8 @@
       z-index: 2;
       input {
         width: 2em;
+        background: rgba(0, 0, 0, 0.05);
+    color: #497180;
       }
     }
     .sphere-name {
@@ -61,8 +66,9 @@
     .sphere-val {
       grid-row: 4 / 5;
       grid-column: 2 / 3;
-      input {
-        width: 8em;
+      select {
+        background: rgba(0, 0, 0, 0.05);
+    color: #497180;
       }
     }
     .perisprit-name {
@@ -76,6 +82,8 @@
       grid-column: 2 / 3;
       input {
         width: 2em;
+        background: rgba(0, 0, 0, 0.05);
+    color: #497180;
       }
     }
     .description-group {
@@ -118,6 +126,12 @@
       font-size: 0.7em;
       color: #497180;
       text-transform: uppercase;
+      input[type="checkbox"] {
+        --checkbox-checked-color: rgba(0, 0, 0, 0.2);
+        --checkbox-disabled-color: rgba(0, 0, 0, 0.2);
+        --checkbox-background-color: rgba(0, 0, 0, 0.2);
+        --checkbox-checkmark-color: #497180;
+      }
     }
     .imgsphere {
       grid-row: 5 / 6;

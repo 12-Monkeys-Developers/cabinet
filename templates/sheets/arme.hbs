@@ -1,34 +1,52 @@
-<form class="{{cssClass}}" autocomplete="off">
-  {{!log "arme" this}}
-  <div class="arme-sheet">
-    <div class="name-title">
-      <img src="{{item.img}}" data-edit="img" title="{{item.name}}" />
-      <input name="name" type="text" value="{{item.name}}" />
-    </div>
+<div class="sheet-body flexcol">
+  {{> "systems/cabinet/templates/sheets/parts/unlock-icon.hbs"}}
+  <div class="name-title">
+    <img src="{{item.img}}" data-edit="img" title="{{item.name}}" />
+    {{formInput
+      fields.name
+      name="name"
+      value=item._source.name
+      placeholder=(localize "Name")
+      disabled=locked
+    }}  
+  </div>
     <div class="arme-content">
       <div class="field-name" style="grid-row: 3 / 4; grid-column: 1 / 2;">Précision</div>
-      <select style="grid-row: 3 / 4; grid-column: 2 / 3;width: 4em;" name="system.precision">
-        {{selectOptions selectPrecision selected=system.precision}}
-      </select>
-      <div class="field-name" style="grid-row: 3 / 4; grid-column: 3 / 4;">Portée</div>
-      <div class="data-group" style="grid-row: 3 / 4; grid-column: 4 / 5;">
-        <input name="system.portee" type="number" value="{{item.system.portee}}" />
-        <div style="margin: 4px 0px 0px 3px;">mètres</div>
+      <div class="field-name" style="grid-row: 4 / 5; grid-column: 1 / 2;">
+      {{formGroup systemFields.precision value=system.precision sort=true disabled=locked}}</div>
+      <div class="field-name" style="grid-row: 3 / 4; grid-column: 2 / 3;">Portée</div>
+      <div class="field-name" style="grid-row: 4 / 5; grid-column: 2 / 3; ">
+      {{formGroup systemFields.portee value=system.portee disabled=locked}}&nbsp; mètres
       </div>
-        <div class="field-name" style="grid-row: 3 / 4; grid-column: 5 / 6;">Dégâts</div>
-        <input style="grid-row: 3 / 4; grid-column: 6 / 7;width: 4em" name="system.degats" type="text" value="{{item.system.degats}}" />
-        <div class="field-name" style="grid-row: 4 / 5; grid-column: 1 / 2;">Puissance</div>
-        <input title="Ajouter l'attribut Puissance aux dégâts" type="checkbox" style="grid-row: 4 / 5; grid-column: 2 / 3;" name="system.puissance" {{checked system.puissance}} />
-        <div class="field-name" style="grid-row: 4 / 5; grid-column: 3 / 4;">Munitions</div>
-        <input name="system.munitions" style="grid-row: 4 / 5; grid-column: 4 / 5;" type="number" value="{{item.system.munitions}}" />
-        <div class="field-name" style="grid-row: 4 / 5; grid-column: 5 / 6;">Cadence</div>
-        <input name="system.cadence" style="grid-row: 4 / 5; grid-column: 6 / 7;" type="number" value="{{item.system.cadence}}" />
-      <div class="description-group" style="grid-row: 5 / 6; grid-column: 1 / 7;margin-top: 10px;">
+        <div class="field-name" style="grid-row: 3 / 4; grid-column: 3 / 4;">Dégâts
+      </div>
+        <div class="field-name input-large" style="grid-row: 4 / 5; grid-column: 3 / 4;">
+      {{formGroup systemFields.degats value=system.degats disabled=locked}}
+        </div>
+        <div class="field-name" style="grid-row: 5 / 6; grid-column: 1 / 2;">Puissance
+        </div>
+        <div class="field-name" style="grid-row: 6 / 7; grid-column: 1 / 2;">
+      {{formGroup systemFields.puissance value=system.puissance dataset=(object tooltip="Ajouter l'attribut Puissance aux dégâts") disabled=locked}}
+        </div>
+        <div class="field-name" style="grid-row: 5 / 6; grid-column: 2 / 3;">Munitions
+        </div>
+        <div class="field-name" style="grid-row: 6 / 7; grid-column: 2 / 3;">
+      {{formGroup systemFields.munitions value=system.munitions disabled=locked}}
+        </div>
+        <div class="field-name" style="grid-row: 5 / 6; grid-column: 3 / 4;">Cadence
+        </div>
+        <div class="field-name" style="grid-row: 6 / 7; grid-column: 3 / 4;">
+      {{formGroup systemFields.cadence value=system.cadence disabled=locked}}
+        </div>
+      <div class="description-group" style="grid-row: 7 / 8; grid-column: 1 / 4;margin-top: 10px;">
         <div class="field-name description">Description</div>
         <div class="description-val">
-          {{editor descriptionhtml target="system.description" button=true engine="prosemirror" owner=owner editable=editable}}
+      {{#if unlocked}}
+        {{formInput systemFields.description enriched=descriptionHTML value=system.description}}
+      {{else}}
+        {{{descriptionHTML}}}
+      {{/if}}
         </div>
       </div>
     </div>
   </div>
-</form>

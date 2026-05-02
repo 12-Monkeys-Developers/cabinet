@@ -1,10 +1,24 @@
 .action-sheet {
   background-color: white;
+  background: var(--background_action);
   font-family: "arrusbt";
   font-weight: bold;
   color: black;
-  .sheet-body {
-    background: var(--background_action);}
+  .window-content {
+    backdrop-filter: none;
+  }
+  select {
+    font-family: "imfellfrenchcanon";
+    font-size: 1em;
+    color: #605347;
+    background: rgba(0, 0, 0, 0.05);
+  }
+  input[type="checkbox"] {
+    --checkbox-checked-color: rgba(0, 0, 0, 0.2);
+    --checkbox-disabled-color: rgba(0, 0, 0, 0.2);
+    --checkbox-background-color: rgba(0, 0, 0, 0.2);
+    --checkbox-checkmark-color: black;
+  }
   .name-title {
     input {
       font-family: "trajan";
@@ -34,6 +48,7 @@
         font-family: "imfellfrenchcanon";
         font-size: 1em;
         color: #605347;
+        background: rgba(0, 0, 0, 0.05);
       }
     }
   }
@@ -54,13 +69,6 @@
       align-self: center;
       font-size: 3em;
     }
-    .action-val {
-      select {
-        font-family: "imfellfrenchcanon";
-        font-size: 1em;
-        color: #605347;
-      }
-    }
   }
   .editor {
     min-height: 150px;
@@ -78,7 +86,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
   }
-  .actions-vert{
+  .actions-vert {
     margin-top: 20px;
     display: flex;
     flex-direction: column;

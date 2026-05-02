@@ -11,6 +11,7 @@ import { SYSTEM } from "../config/system.mjs";
  * @property {string} circonstances
  * @property {string} desastre              Description du désastre éventuel
  * @property {boolean} controle
+ * @property {boolean} parDefaut
  * @property {boolean} opposition
  * @property {string} oppositionAspect
  * @property {string} oppositionAttribut

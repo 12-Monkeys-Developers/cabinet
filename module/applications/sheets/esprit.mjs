@@ -44,10 +44,10 @@ export default class EspritSheet extends CabinetActorSheet {
         return a.name.localeCompare(b.name);
       });
     context.acquis.forEach(async (element) => {
-      element.system.descriptionhtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(element.system.description, { async: false });
+      element.system.descriptionHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(element.system.description, { async: false });
     });
     context.actions.forEach(async (element) => {
-      element.system.circonstanceshtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(element.system.circonstances, { async: false });
+      element.system.circonstancesHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(element.system.circonstances, { async: false });
     });
 
     // Pouvoirs par ordre niveau et mise en forme de la description
@@ -58,13 +58,13 @@ export default class EspritSheet extends CabinetActorSheet {
       });
     context.pouvoirs.forEach(async (element) => {
       element.system.spherelabel = SYSTEM.SPHERES[element.system.sphere].label;
-      element.system.descriptionhtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(element.system.description, { async: false });
+      element.system.descriptionHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(element.system.description, { async: false });
     });
 
     // corruptions par ordre niveau et mise en forme de la description
     context.corruptions = this.actor.items.filter((item) => item.type == "corruption");
     context.corruptions.forEach(async (element) => {
-      element.system.descriptionhtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(element.system.description, { async: false });
+      element.system.descriptionHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(element.system.description, { async: false });
     });
 
     context.adversaireshtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.adversaires, { async: false });
