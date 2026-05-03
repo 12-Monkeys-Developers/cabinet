@@ -1,3 +1,6 @@
+2.1.1
+- Release technique pour fixer l'url du manifest
+
 2.1.0
 - bug position dans l'arbre de vie
 
