@@ -1,0 +1,49 @@
+<header class="pnj-header">
+  <div class="titre_feuille" style="grid-row: 1 / 3; grid-column: 1 / 2;">
+  PNJ
+  </div>
+  <div class="charname">
+    {{formInput
+      fields.name
+      name="name"
+      value=actor._source.name
+      placeholder=(localize "Name")
+      disabled=locked
+    }}
+  </div>
+  <div class="pnj-portrait" style="grid-row: 1 / 3; grid-column: 3 / 4;">
+  {{#if editable}}
+    <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}" />
+  {{else if (ne actor.img "icons/svg/mystery-man.svg")}}
+    <img src="{{actor.img}}" title="{{actor.name}}" />
+  {{/if}}
+  </div>
+  <div class="conso-bloc" style="grid-row: 2 / 3; grid-column: 2 / 3;">
+    <div class="middle-size" style="color:black; font-size 1.5em">
+      {{> "systems/cabinet/templates/sheets/parts/unlock-icon.hbs"}}
+    </div>
+    <div class="perisprit-label" style="margin-left:5px;">Perisprit</div>
+    <div class="perisprit-value">
+        <input type="text" name="system.perisprit" value="{{system.perisprit}}" />
+    </div>
+    <div class="energie-label" style="margin-left:10px;">Énergie</div>
+    <div class="energie-value">
+      <input type="text" name="system.energie.actuelle" value="{{system.energie.actuelle}}" />    
+      <span class="perisprit-label">/</span>
+      <input type="text" name="system.energie.totale" value="{{system.energie.totale}}" {{disabled uneditable}}/>
+    </div>
+    {{#if editable}}
+    <div class="controle-fields" style="margin-left:10px;" data-tooltip="Le PNJ peut tenter des embellies">
+      <label class="checkbox">Embellie
+        <input type="checkbox" name="system.peutEmbellie" {{checked system.peutEmbellie}} />
+      </label>
+    </div>
+    {{else}}
+      {{#if system.peutEmbellie}}
+        <div class="controle-fields" style="margin-left:10px;" data-action="logoEmbellie" data-tooltip="Le PNJ peut tenter des embellies">
+          <i class="logo_embellie"></i>
+        </div>
+      {{/if}}
+    {{/if}}
+  </div>
+</header>

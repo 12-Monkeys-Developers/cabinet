@@ -1,6 +1,11 @@
 .corps-sheet {
-  background: var(--background_corps);
+  color: black;
   min-height: 700px;
+  .window-content {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    background: var(--background_corps);
+  }
   .titre2 {
     font-family: "posterbodoni";
     font-size: 1.5em;
@@ -31,6 +36,7 @@
     font-size: 1em;
   }
   .corps-header {
+    grid-column: 1 / 3;
     display: grid;
     grid-template-columns: 105px 4fr 1fr;
     .titre2 {
@@ -63,6 +69,8 @@
       margin-top: 5px;
       input {
         color: black;
+        border: 0px;
+        background: rgba(0, 0, 0, 0.05);
       }
     }
     .img-bloc {
@@ -86,48 +94,48 @@
     }
     .choix_tab {
       font-family: "posterbodoni";
-      font-size: 1.5em;
+      font-size: 1em;
       color: var(--color_corps_leftcol);
-      text-align: center;
-      text-transform: uppercase;
       border: 1px solid var(--color_corps_leftcol);
       border-radius: 15px;
-      text-align: center;
-      padding: 0.5em 0.5em 0.3em 0.5em;
-      margin: 20px 0px 20px 5px;
+      padding: 0 0.5em 0 0.5em;
+      margin: 10px 0px 10px -10px;
+      height: 40px;
     }
     .choix_tab.active {
       border: 2px solid #7b3135;
       color: #7b3135;
     }
-
-    .corps-main {
-      display: flex;
-      flex-direction: column;
-      .grid-attributs {
-        display: grid;
-        grid-template-columns: 95px 40px 95px 40px 95px 40px;
-        grid-template-rows: 1fr 1fr 1fr;
-        margin: 15px 0px 15px 5px;
-        .attribut-name {
-          font-family: "arrusbt";
-          font-weight: bold;
-          font-size: 0.8em;
-          color: #497180;
-          text-transform: uppercase;
-          padding-left: 10px;
-          align-self: center;
-        }
-        .attribut-value {
-          margin-top: 2px;
-          border-radius: 50%;
-          padding: 7px 8px;
-          border: 2px solid #497180;
-          color: #497180;
-          text-align: center;
-          font-size: 1em;
-          font-weight: bold;
-        }
+  }
+  .attributs-col {
+    .grid-attributs {
+      display: grid;
+      grid-template-columns: 95px 40px 95px 40px 95px 40px;
+      grid-template-rows: 1fr 1fr 1fr;
+      margin: 15px 0px 15px 5px;
+      .attribut-name {
+        font-family: "arrusbt";
+        font-weight: bold;
+        font-size: 0.8em;
+        color: #497180;
+        text-transform: uppercase;
+        padding-left: 10px;
+        align-self: center;
+      }
+      input {
+        color: black;
+        border: 0px;
+        background: rgba(0, 0, 0, 0.05);
+      }
+      .attribut-value {
+        margin-top: 2px;
+        border-radius: 50%;
+        padding: 7px 8px;
+        border: 2px solid #497180;
+        color: #497180;
+        text-align: center;
+        font-size: 1em;
+        font-weight: bold;
       }
       .grid-armes {
         display: grid;
@@ -172,12 +180,12 @@
         }
       }
     }
-    .sstitre {
-      font: 0.9em "imfellfrenchcanon";
-      text-transform: uppercase;
-      color: #7b3135;
-      text-align: center;
-    }
+  }
+  .sstitre {
+    font: 0.9em "imfellfrenchcanon";
+    text-transform: uppercase;
+    color: #7b3135;
+    text-align: center;
   }
 
   .corps-combat {
@@ -236,7 +244,7 @@
 
   .ongletnotes {
     min-height: 400px;
-    min-width: 495px;
+    min-width: 480px;
     .notes-zone {
       padding: 5px;
       .outer-border {
@@ -311,7 +319,9 @@
       padding-top: 10px;
       gap: 0px;
     }
-
+    input[type="checkbox"]::before {
+        content: none;
+    }
     .circle-checkbox {
       -webkit-appearance: none; /* Supprime l'apparence par défaut pour WebKit/Blink */
       appearance: none; /* Supprime l'apparence par défaut */
@@ -429,7 +439,7 @@
     }
     .sequelles-editable {
       grid-row: 4 / 5;
-      grid-column: 1 / 2;
+      grid-column: 1 / 3;
       display: flex;
       flex-direction: column;
       text-align: center;

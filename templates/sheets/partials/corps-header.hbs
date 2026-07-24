@@ -1,0 +1,22 @@
+
+  <div class="corps-header">
+    <div class="titre_feuille">Corps&nbsp;
+      {{> "systems/cabinet/templates/sheets/parts/unlock-icon.hbs"}}
+    </div>
+    <div class="charname">
+      {{formInput
+        fields.name
+        name="name"
+        value=actor._source.name
+        placeholder=(localize "Name")
+        disabled=locked
+      }}
+    </div>
+    <div class="img-bloc">
+      {{#if unlocked}}
+        <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}" />
+      {{else if (ne actor.img "icons/svg/mystery-man.svg")}}
+        <img src="{{actor.img}}" title="{{actor.name}}" />
+      {{/if}}
+    </div>
+  </div>

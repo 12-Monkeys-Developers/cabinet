@@ -1,16 +1,16 @@
-<div class="ongletnotes">
+<section class="tab notes ongletnotes {{tab.cssClass}}" data-group="primary" data-tab="notes">
   <div class="notes-zone">
     <div class="outer-border">
       <div class="inner-border">
         <div class="titre2">Notes</div>
         <div class="script cdmnotes">
-          {{#if editable}}
-            {{editor noteshtml target="system.notes" button=true engine="prosemirror" owner=owner editable=editable}}
+          {{#if unlocked}}
+            {{formInput systemFields.notes enriched=notesHTML value=system.notes}}
           {{else}}
-            {{{noteshtml}}}
+            {{{notesHTML}}}
           {{/if}}
         </div>
       </div>
     </div>
   </div>
-</div>
+</section>

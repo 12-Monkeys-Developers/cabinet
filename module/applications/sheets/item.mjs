@@ -1,7 +1,7 @@
 import { SYSTEM } from "../../config/system.mjs";
 const { api, sheets } = foundry.applications;
 
-export default class extends api.HandlebarsApplicationMixin(sheets.ItemSheetV2) {
+export default class CabinetItemSheet extends api.HandlebarsApplicationMixin(sheets.ItemSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: [SYSTEM.id, "item", "item-sheet", "cabinet-scrollable"],
     actions: {

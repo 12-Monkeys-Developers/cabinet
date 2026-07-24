@@ -1,14 +1,15 @@
-<div class="cabinet-description">
+<section class="tab description {{tab.cssClass}}" data-group="primary" data-tab="description">
+  <div class="cabinet-description">
   <div class="description-description">
     <div class="outer-border">
       <div class="inner-border">
         <div class="titre2">Description</div>
         <div class = "script description">
-            {{#if editable}}
-                {{editor descriptionHTML target="system.description" button=true engine="prosemirror" owner=owner editable=editable}}
-            {{else}}
-              {{{descriptionHTML}}}
-            {{/if}}
+          {{#if unlocked}}
+            {{formInput systemFields.description enriched=descriptionHTML value=system.description}}
+          {{else}}
+            {{{descriptionHTML}}}
+          {{/if}}
         </div>
       </div>
     </div>
@@ -18,11 +19,11 @@
       <div class="inner-border">
         <div class="titre2">Contacts</div>
         <div class = "script contacts">
-            {{#if editable}}
-                {{editor contactshtml target="system.contacts" button=true engine="prosemirror" owner=owner editable=editable}}
-            {{else}}
-              {{{contactshtml}}}
-            {{/if}}
+          {{#if unlocked}}
+            {{formInput systemFields.contacts enriched=contactsHTML value=system.contacts}}
+          {{else}}
+            {{{contactsHTML}}}
+          {{/if}}
         </div>
       </div>
     </div>
@@ -32,13 +33,14 @@
       <div class="inner-border">
         <div class="titre2">Adversaires</div>
         <div class = "script adversaires">
-            {{#if editable}}
-                {{editor adversaireshtml target="system.adversaires" button=true engine="prosemirror" owner=owner editable=editable}}
-            {{else}}
-              {{{adversaireshtml}}}
-            {{/if}}
+          {{#if unlocked}}
+            {{formInput systemFields.adversaires enriched=adversairesHTML value=system.adversaires}}
+          {{else}}
+            {{{adversairesHTML}}}
+          {{/if}}
         </div>
       </div>
     </div>
   </div>
-</div>
+  </div>
+</section>

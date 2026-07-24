@@ -1,5 +1,5 @@
 {{!log "corps-details" this}}
-<div class="corps-main">
+<section class="tab details {{tab.cssClass}}" data-group="primary" data-tab="details">
   <div class="attributs-col">
     <div class="titre2">Attributs</div>
     <div class="grid-attributs">
@@ -35,10 +35,10 @@
   <div class="equipement-col">
     <div class="titre2">Equipement</div>
     <div style="margin:0px 0px 10px 15px;" class="script cdmdsc">
-      {{#if editable}}
-        {{editor equipementhtml target="system.equipement" button=true engine="prosemirror" owner=owner editable=editable}}
+      {{#if unlocked}}
+        {{formInput systemFields.equipement enriched=equipementHTML value=system.equipement}}
       {{else}}
-        {{{equipementhtml}}}
+        {{{equipementHTML}}}
       {{/if}}
     </div>
   </div>
@@ -46,11 +46,11 @@
   <div class="description-col">
     <div class="titre2">Description</div>
     <div style="margin:0px 0px 10px 15px;" class="script cdmdsc">
-      {{#if editable}}
-        {{editor descriptionHTML target="system.description" button=true engine="prosemirror" owner=owner editable=editable}}
+      {{#if unlocked}}
+        {{formInput systemFields.description enriched=descriptionHTML value=system.description}}
       {{else}}
         {{{descriptionHTML}}}
       {{/if}}
     </div>
   </div>
-</div>
+</section>

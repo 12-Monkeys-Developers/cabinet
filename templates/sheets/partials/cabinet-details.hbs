@@ -1,5 +1,5 @@
 {{!log "cabinet-details" this}}
-<div class="cabinet-details">
+<section class="tab details cabinet-details {{tab.cssClass}}" data-group="primary" data-tab="details">
   <div class="grid-haut">
     <div class="outer-border">
       <div class="inner-border">
@@ -49,22 +49,23 @@
     <div class="right-col">
       <div class="encart-exp">
         <div class="text-exp">
-          {{#if editable}}
-          <input type="number" name="system.experience.actuelle" value="{{system.experience.actuelle}}" />
-              &nbsp;/&nbsp;
-          <input type="number" name="system.experience.totale" value="{{system.experience.totale}}" />
-          {{else}}
+          {{#if unlocked}}
+            {{formInput systemFields.experience.fields.actuelle value=system.experience.actuelle type="number"}}
+            &nbsp;/&nbsp;
+            {{formInput systemFields.experience.fields.totale value=system.experience.totale type="number"}}
+            {{else}}
             {{system.experience.actuelle}}&nbsp;/&nbsp;{{system.experience.totale}}
-          {{/if}}
+            {{/if}}
         </div>
       </div>
         <div class="ornement">
           <img src={{images.trait_separation}} />
         </div>
       <div class="titre3" style="margin:20px 0px 10px 0px;">Acquis collectifs
-        {{#if editable}}&nbsp;&nbsp;
-          <a class="item-create" data-type="acquis" title="{{localize 'CDM.TOOLTIP.ajouterAcquis'}}">
-          <i class="fa-solid fa-books-medical"></i></a>
+        {{#if unlocked}}&nbsp;&nbsp;
+        
+          <a class="item-create" title="{{localize 'CDM.TOOLTIP.ajouterAcquis'}}">
+          <i class="fa-solid fa-books-medical" data-action="itemCreate" data-field="acquis"></i></a>
         {{/if}}
       </div>
       <div class="acquis-col">
@@ -100,4 +101,4 @@
         {{/each}}
     </div>
   </div>
-</div>
+</section>

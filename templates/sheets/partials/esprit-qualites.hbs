@@ -1,33 +1,34 @@
-<div class="grid-tab-qualites">
+<section class="tab qualites tab-qualites {{tab.cssClass}}" data-group="primary" data-tab="qualites">
+  <div class="grid-tab-qualites">
   <div class="grid-arbre-qualites">
-      <div class="qualite-group intellect-group" data-field="intellect">
+      <div class="qualite-group intellect-group" data-action="qualiteGroup" data-field="intellect">
         {{> "systems/cabinet/templates/sheets/partials/esprit-qualite-group.hbs" qualite='intellect' gauche="1"}}
       </div>
-      <div class="qualite-group courage-group" data-field="courage">
+      <div class="qualite-group courage-group" data-action="qualiteGroup" data-field="courage">
         {{> "systems/cabinet/templates/sheets/partials/esprit-qualite-group.hbs" qualite='courage' centre="1"}}
       </div>
-      <div class="qualite-group sensibilite-group" data-field="sensibilite">
+      <div class="qualite-group sensibilite-group" data-action="qualiteGroup" data-field="sensibilite">
         {{> "systems/cabinet/templates/sheets/partials/esprit-qualite-group.hbs" qualite='sensibilite' }}
       </div>
-      <div class="qualite-group autorite-group" data-field="autorite">
+      <div class="qualite-group autorite-group" data-action="qualiteGroup" data-field="autorite">
         {{> "systems/cabinet/templates/sheets/partials/esprit-qualite-group.hbs" qualite='autorite' gauche="1" }}
       </div>
-      <div class="qualite-group ouverture-group" data-field="ouverture">
+      <div class="qualite-group ouverture-group" data-action="qualiteGroup" data-field="ouverture">
         {{> "systems/cabinet/templates/sheets/partials/esprit-qualite-group.hbs" qualite='ouverture' }}
       </div>
-      <div class="qualite-group savoir-group" data-field="savoir">
+      <div class="qualite-group savoir-group" data-action="qualiteGroup" data-field="savoir">
         {{> "systems/cabinet/templates/sheets/partials/esprit-qualite-group.hbs" qualite='savoir' gauche="1" }}
       </div>
-      <div class="qualite-group serenite-group" data-field="serenite">
+      <div class="qualite-group serenite-group" data-action="qualiteGroup" data-field="serenite">
         {{> "systems/cabinet/templates/sheets/partials/esprit-qualite-group.hbs" qualite='serenite' centre="1"}}
       </div>
-      <div class="qualite-group charisme-group" data-field="charisme">
+      <div class="qualite-group charisme-group" data-action="qualiteGroup" data-field="charisme">
         {{> "systems/cabinet/templates/sheets/partials/esprit-qualite-group.hbs" qualite='charisme' }}
       </div>
-      <div class="qualite-group attention-group" data-field="attention">
+      <div class="qualite-group attention-group" data-action="qualiteGroup" data-field="attention">
         {{> "systems/cabinet/templates/sheets/partials/esprit-qualite-group.hbs" qualite='attention' centre="1"}}
       </div>
-      <div class="qualite-group coordination-group" data-field="coordination">
+      <div class="qualite-group coordination-group" data-action="qualiteGroup" data-field="coordination">
         {{> "systems/cabinet/templates/sheets/partials/esprit-qualite-group.hbs" qualite='coordination' centre="1"}}
       </div>
   </div>
@@ -74,8 +75,8 @@
       <div class="corruptions-col">
         <div class="titre2" style="margin:0px 0px 10px 0px;">Corruptions
           {{#if editable}}&nbsp;&nbsp;
-            <a class="item-create" data-type="corruption" title="{{localize 'CDM.TOOLTIP.ajouterCorruption'}}">
-            <i class="fa-solid fa-books-medical"></i></a>
+            <a class="item-create" title="{{localize 'CDM.TOOLTIP.ajouterCorruption'}}">
+            <i class="fa-solid fa-books-medical" data-action="itemCreate" data-field="corruption"></i></a>
           {{/if}}
         </div>
         {{#each corruptions as |corruption id|}}<div class="item-contextmenu" data-item-id="{{corruption._id}}">
@@ -90,8 +91,8 @@
     </div>
     <div class="titre2" style="margin:20px 0px 10px 50px;">Acquis
       {{#if editable}}&nbsp;&nbsp;
-        <a class="item-create" data-type="acquis" title="{{localize 'CDM.TOOLTIP.ajouterAcquis'}}">
-        <i class="fa-solid fa-books-medical"></i></a>
+        <a class="item-create" title="{{localize 'CDM.TOOLTIP.ajouterAcquis'}}">
+        <i class="fa-solid fa-books-medical" data-action="itemCreate" data-field="acquis"></i></a>
       {{/if}}
     </div>
     <div class="acquis-col">
@@ -118,15 +119,15 @@
       </div>
       <div class="encart-exp" >
         <div class="text-exp">
-        {{#if editable}}
-          <input type="number" name="system.experience.actuelle" value="{{system.experience.actuelle}}" />
-          &nbsp;/&nbsp;
-          <input type="number" name="system.experience.totale" value="{{system.experience.totale}}" />
-        {{else}}
-          {{system.experience.actuelle}}&nbsp;/&nbsp;{{system.experience.totale}}
-        {{/if}}
+          {{#if unlocked}}
+            {{formInput systemFields.experience.fields.actuelle value=system.experience.actuelle type="number"}}
+            &nbsp;/&nbsp;
+            {{formInput systemFields.experience.fields.totale value=system.experience.totale type="number"}}
+            {{else}}
+            {{system.experience.actuelle}}&nbsp;/&nbsp;{{system.experience.totale}}
+            {{/if}}
         </div>
       </div>
     </div>
   </div>
-</div>
+</div></section>

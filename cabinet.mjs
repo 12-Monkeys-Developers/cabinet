@@ -77,6 +77,7 @@ Hooks.once("init", async function () {
     `systems/${SYSTEM.id}/templates/sheets/partials/corps-sante.hbs`,
     `systems/${SYSTEM.id}/templates/sheets/partials/cabinet-details.hbs`,
     `systems/${SYSTEM.id}/templates/sheets/partials/cabinet-description.hbs`,
+    `systems/${SYSTEM.id}/templates/sheets/partials/cabinet-header.hbs`,
     `systems/${SYSTEM.id}/templates/sheets/partials/pnj-details.hbs`,
     `systems/${SYSTEM.id}/templates/sheets/partials/pnj-combat.hbs`,
     `systems/${SYSTEM.id}/templates/sheets/partials/pnj-sante.hbs`,

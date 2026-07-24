@@ -1,48 +1,52 @@
+<section class="tab concept tab-concept {{tab.cssClass}}" data-group="primary" data-tab="concept">
 <div class="concept-grid">
   <div class="concept-col1">
-  <div class="outer-border">
-  <div class="inner-border">
-    <div class="titre2">Profil</div>
-    <div class = "script profil">
-        {{#if editable}}
-            {{editor profilprivatehtml target="system.profil.private" button=true engine="prosemirror" owner=owner editable=editable}}
-        {{else}}
-          {{{profilprivatehtml}}}
-        {{/if}}
-    </div></div></div>
+    <div class="outer-border">
+      <div class="inner-border">
+        <div class="titre2">Profil</div>
+        <div class = "script profil">
+          {{#if unlocked}}
+            {{formInput systemFields.profil.fields.private enriched=profilprivateHTML value=system.profil.private}}
+          {{else}}
+            {{{profilprivateHTML}}}
+          {{/if}}
+        </div>
+      </div>
+    </div>
   </div>
   <div class="concept-col2">
     <div class="titre2">Routine</div>
     <div class = "script routine">
-        {{#if editable}}
-            {{editor routinehtml target="system.routine" button=true engine="prosemirror" owner=owner editable=editable}}
-        {{else}}
-          {{{routinehtml}}}
-        {{/if}}
+      {{#if unlocked}}
+        {{formInput systemFields.routine enriched=routineHTML value=system.routine}}
+      {{else}}
+        {{{routineHTML}}}
+      {{/if}}
     </div>
     <div class="titre2">Objets</div>
     <div class = "script objets">
-        {{#if editable}}
-            {{editor objetshtml target="system.objets" button=true engine="prosemirror" owner=owner editable=editable}}
-        {{else}}
-          {{{objetshtml}}}
-        {{/if}}
+      {{#if unlocked}}
+        {{formInput systemFields.objets enriched=objetsHTML value=system.objets}}
+      {{else}}
+        {{{objetsHTML}}}
+      {{/if}}
     </div>
     <div class="titre2">Contacts</div>
     <div class = "script contacts">
-        {{#if editable}}
-            {{editor contactshtml target="system.contacts" button=true engine="prosemirror" owner=owner editable=editable}}
-        {{else}}
-          {{{contactshtml}}}
-        {{/if}}
+      {{#if unlocked}}
+        {{formInput systemFields.contacts enriched=contactsHTML value=system.contacts}}
+      {{else}}
+        {{{contactsHTML}}}
+      {{/if}}
     </div>
     <div class="titre2">Adversaires</div>
     <div class = "script adversaires">
-        {{#if editable}}
-            {{editor adversaireshtml target="system.adversaires" button=true engine="prosemirror" owner=owner editable=editable}}
-        {{else}}
-          {{{adversaireshtml}}}
-        {{/if}}
+            {{#if unlocked}}
+        {{formInput systemFields.adversaires enriched=adversairesHTML value=system.adversaires}}
+      {{else}}
+        {{{adversairesHTML}}}
+      {{/if}}
     </div>
   </div>
 </div>
+</section>

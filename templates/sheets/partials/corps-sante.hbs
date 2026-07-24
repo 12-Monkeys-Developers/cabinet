@@ -1,14 +1,14 @@
-{{!log 'sante' this}}
+<section class="tab {{tab.cssClass}} tab-sante sante flexcol" data-group="primary" data-tab="sante">
 <div class="sante-grid {{#if femme}}bck_f{{else}}bck_h{{/if}}">
     <div class="encart-malus">
-          <img src={{images.encart_malus}} title="Malus dû aux blessures" />
-            <div class="text-malus">{{malus}}</div>
+        <img src={{images.encart_malus}} title="Malus dû aux blessures" />
+        <div class="text-malus">{{malus}}</div>
     </div>
     <div class="sante-tete">
         <label>Tête</label>
         <div class="circles-container">
             {{#times (nbCasesSante actor 'tete')}}
-                <input type="checkbox" class="case-sante circle-checkbox {{#if (seuilSante ../actor 'tete' @index)}}filled{{/if}} {{#if (estCocheeSante ../actor 'tete' @index)}}checked{{/if}}" id="circle{{@index}}" data-index="{{@index}}" data-zone="tete"/>
+                <input type="checkbox" class="case-sante circle-checkbox {{#if (seuilSante ../actor 'tete' @index)}}filled{{/if}} {{#if (estCocheeSante ../actor 'tete' @index)}}checked{{/if}}" id="circle{{@index}}" data-action="cocherCaseSante" data-index="{{@index}}" data-zone="tete"/>
             {{/times}}
         </div>
         <div class="sante-protection">
@@ -20,7 +20,7 @@
         <label>Bras droit</label>
         <div class="circles-container">    
              {{#times (nbCasesSante actor 'brasDroit')}}                
-                <input type="checkbox" class="case-sante circle-checkbox {{#if (seuilSante ../actor 'brasDroit' @index)}}filled{{/if}} {{#if (estCocheeSante ../actor 'brasDroit' @index)}}checked{{/if}}" id="circle{{@index}}" data-index="{{@index}}" data-zone="brasDroit"/>
+                <input type="checkbox" class="case-sante circle-checkbox {{#if (seuilSante ../actor 'brasDroit' @index)}}filled{{/if}} {{#if (estCocheeSante ../actor 'brasDroit' @index)}}checked{{/if}}" id="circle{{@index}}" data-action="cocherCaseSante" data-index="{{@index}}" data-zone="brasDroit"/>
             {{/times}}        
         </div>
         <div class="sante-protection">
@@ -32,7 +32,7 @@
         <label>Bras gauche</label>
         <div class="circles-container">     
             {{#times (nbCasesSante actor 'brasGauche')}} 
-                <input type="checkbox" class="case-sante circle-checkbox {{#if (seuilSante ../actor 'brasGauche' @index)}}filled{{/if}} {{#if (estCocheeSante ../actor 'brasGauche' @index)}}checked{{/if}}" id="circle{{@index}}" data-index="{{@index}}" data-zone="brasGauche"/>
+                <input type="checkbox" class="case-sante circle-checkbox {{#if (seuilSante ../actor 'brasGauche' @index)}}filled{{/if}} {{#if (estCocheeSante ../actor 'brasGauche' @index)}}checked{{/if}}" id="circle{{@index}}" data-action="cocherCaseSante" data-index="{{@index}}" data-zone="brasGauche"/>
             {{/times}}          
         </div>
         <div class="sante-protection">
@@ -44,7 +44,7 @@
         <label>Torse</label>
         <div class="circles-container">    
             {{#times (nbCasesSante actor 'torse')}}    
-                <input type="checkbox" class="case-sante circle-checkbox {{#if (seuilSante ../actor 'torse' @index)}}filled{{/if}} {{#if (estCocheeSante ../actor 'torse' @index)}}checked{{/if}}" id="circle{{@index}}" data-index="{{@index}}" data-zone="torse"/>
+                <input type="checkbox" class="case-sante circle-checkbox {{#if (seuilSante ../actor 'torse' @index)}}filled{{/if}} {{#if (estCocheeSante ../actor 'torse' @index)}}checked{{/if}}" id="circle{{@index}}" data-action="cocherCaseSante" data-index="{{@index}}" data-zone="torse"/>
             {{/times}}           
         </div>
         <div class="sante-protection">
@@ -56,7 +56,7 @@
         <label>Jambe droite</label>
         <div class="circles-container">         
             {{#times (nbCasesSante actor 'jambeDroite')}} 
-                <input type="checkbox" class="case-sante circle-checkbox {{#if (seuilSante ../actor 'jambeDroite' @index)}}filled{{/if}} {{#if (estCocheeSante ../actor 'jambeDroite' @index)}}checked{{/if}}" id="circle{{@index}}" data-index="{{@index}}" data-zone="jambeDroite"/>
+                <input type="checkbox" class="case-sante circle-checkbox {{#if (seuilSante ../actor 'jambeDroite' @index)}}filled{{/if}} {{#if (estCocheeSante ../actor 'jambeDroite' @index)}}checked{{/if}}" id="circle{{@index}}" data-action="cocherCaseSante" data-index="{{@index}}" data-zone="jambeDroite"/>
             {{/times}}      
         </div>
         <div class="sante-protection">
@@ -68,7 +68,7 @@
         <label>Jambe gauche</label>
         <div class="circles-container">      
             {{#times (nbCasesSante actor 'jambeGauche')}}
-                <input type="checkbox" class="case-sante circle-checkbox {{#if (seuilSante ../actor 'jambeGauche' @index)}}filled{{/if}} {{#if (estCocheeSante ../actor 'jambeGauche' @index)}}checked{{/if}}" id="circle{{@index}}" data-index="{{@index}}" data-zone="jambeGauche"/>
+                <input type="checkbox" class="case-sante circle-checkbox {{#if (seuilSante ../actor 'jambeGauche' @index)}}filled{{/if}} {{#if (estCocheeSante ../actor 'jambeGauche' @index)}}checked{{/if}}" id="circle{{@index}}" data-action="cocherCaseSante" data-index="{{@index}}" data-zone="jambeGauche"/>
             {{/times}}         
         </div>
         <div class="sante-protection">
@@ -76,20 +76,20 @@
                     {{prot.jambeGauche}}
         </div>
     </div>
-    {{#if editable}}
+    {{#if unlocked}}
         <div class="sequelles-editable">
             <label> Séquelles</label>
-            {{editor sequellesHtml target="system.sequelles" button=true engine="prosemirror" editable=true}}
+            {{formInput systemFields.sequelles enriched=sequellesHTML value=system.sequelles}}
         </div>
       <div class="change-sexe">
         <span class="middle-size"><a class="sheet-change-sexe" title="{{localize 'CDM.TOOLTIP.changesexe'}}">
-          {{#if femme}}<i class="fas fa-female"></i>{{else}}<i class="fas fa-male"></i>{{/if}}</a>
+          {{#if femme}}<i class="fas fa-female" data-action="changeSexe"></i>{{else}}<i class="fas fa-male" data-action="changeSexe"></i>{{/if}}</a>
         </span>
       </div>
     {{else}}
         <div class="sequelles">
             <label> Séquelles</label>
-            {{editor sequellesHtml target="system.sequelles" button=true engine="prosemirror" editable=false}}
+            {{{sequellesHTML}}}
         </div>
     {{/if}}
-</div>
+</div></section>

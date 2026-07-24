@@ -1,5 +1,4 @@
-
-<div class="pnj-details">
+<section class="tab details {{tab.cssClass}}" data-group="primary" data-tab="details">
   <div class="aspects-col">
     <div class="titre2" style="margin-top: 0px;">Aspects</div>
     <div class="aspects-grid">
@@ -51,8 +50,8 @@
   <div class="acquis-col">
     <div class="titre2">Acquis
     {{#if editable}}&nbsp;&nbsp;
-      <a class="item-create" data-type="acquis" title="{{localize 'CDM.TOOLTIP.ajouterAcquis'}}">
-      <i class="fa-solid fa-books-medical"></i></a>
+      <a class="item-create" title="{{localize 'CDM.TOOLTIP.ajouterAcquis'}}">
+      <i class="fa-solid fa-books-medical" data-action="itemCreate" data-field="acquis"></i></a>
     {{/if}}
   </div>
   <div class="acquis-grid">
@@ -68,4 +67,4 @@
     {{/each}}
   </div>
   </div>
-</div>
+  </section>

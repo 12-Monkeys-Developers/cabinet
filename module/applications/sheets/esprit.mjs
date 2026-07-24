@@ -4,8 +4,6 @@ import CabinetActorSheet from "./actor.mjs";
 import { CabinetUtils } from "../../utils.mjs";
 
 export default class EspritSheet extends CabinetActorSheet {
-  // TODO A passer en AppV2 avant Foundry V16
-  static _warnedAppV1 = true;
 
   constructor(object, options = {}) {
     super(object, options);
@@ -13,15 +11,26 @@ export default class EspritSheet extends CabinetActorSheet {
     Hooks.on("updateActor", async (document, change, options, userId) => this.render());
   }
 
-  /** @inheritdoc */
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    return Object.assign(options, {
+  static DEFAULT_OPTIONS = {
+    classes: ["sheet-body", "esprit-sheet"],
+    actions: {
+      qualiteGroup: this._onQualiteRoll,
+      logoAction: this._onActionRoll,
+    },
+
+
+    position: {
       width: 685,
       height: 630,
-      tabs: [{ navSelector: ".tabs", contentSelector: ".sheet-body", initial: "qualites" }],
-    });
-  }
+    },
+    window: {
+      resizable: true,
+    },
+  };
+
+
+//      tabs: [{ navSelector: ".tabs", contentSelector: ".sheet-body", initial: "qualites" }],
+
 
   /**
    * Le type d'Actor qu'affiche cette Sheet
@@ -29,9 +38,30 @@ export default class EspritSheet extends CabinetActorSheet {
    */
   static actorType = "esprit";
 
+  static PARTS = {
+    header: {
+      template: `systems/${SYSTEM.id}/templates/sheets/partials/esprit-header.hbs`,
+    },
+    qualites: {
+      template: `systems/${SYSTEM.id}/templates/sheets/partials/esprit-qualites.hbs`,
+    },
+    concept: {
+      template: `systems/${SYSTEM.id}/templates/sheets/partials/esprit-concept.hbs`,
+    },
+    pouvoirs: {
+      template: `systems/${SYSTEM.id}/templates/sheets/partials/esprit-pouvoirs.hbs`,
+    },
+    actions: {
+      template: `systems/${SYSTEM.id}/templates/sheets/partials/esprit-actions.hbs`,
+    },
+    notes: {
+      template: `systems/${SYSTEM.id}/templates/sheets/partials/tab-notes.hbs`,
+    },
+  };
+
   /** @override */
-  async getData(options) {
-    const context = await super.getData(options);
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
 
     context.qualites = this.#formatQualites(context.actor.system.qualites);
     context.aspects = this.#formatAspects(context.actor.system.aspects);
@@ -67,12 +97,12 @@ export default class EspritSheet extends CabinetActorSheet {
       element.system.descriptionHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(element.system.description, { async: false });
     });
 
-    context.adversaireshtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.adversaires, { async: false });
-    context.contactshtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.contacts, { async: false });
-    context.noteshtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.notes, { async: false });
-    context.objetshtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.objets, { async: false });
-    context.profilprivatehtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.profil.private, { async: false });
-    context.routinehtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.routine, { async: false });
+    context.adversairesHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.adversaires, { async: false });
+    context.contactsHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.contacts, { async: false });
+    context.notesHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.notes, { async: false });
+    context.objetsHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.objets, { async: false });
+    context.profilprivateHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.profil.private, { async: false });
+    context.routineHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.routine, { async: false });
 
     context.estDansCabinet = this.actor.system.estDansCabinet;
     context.comedien = this.actor.system.comedien;
@@ -85,8 +115,92 @@ export default class EspritSheet extends CabinetActorSheet {
       context.comportement = "CDM.SPHERE." + this.actor.system.positionArbre + (this.actor.system.qualites[positionQual].qlipha ? ".defaut" : ".qualite");
     } else context.comportement = "";
 
+    context.tabs = this._getTabs(["qualites", "concept", "pouvoirs","actions","notes"]);
+    
     return context;
   }
+
+  
+  /**
+   * Generates the data for the generic tab navigation template
+   * @param {string[]} parts An array of named template parts to render
+   * @returns {Record<string, Partial<ApplicationTab>>}
+   * @protected
+   */
+  _getTabs(parts) {
+    // If you have sub-tabs this is necessary to change
+    const tabGroup = "primary";
+    // Default tab for first time it's rendered this session
+    if (!this.tabGroups[tabGroup]) this.tabGroups[tabGroup] = "qualites";
+    return parts.reduce((tabs, partId) => {
+      const tab = {
+        cssClass: "",
+        group: tabGroup,
+        // Matches tab property to
+        id: "",
+        // FontAwesome Icon, if you so choose
+        icon: "",
+        // Run through localization
+        label: "CDM.espritsheet.tabs.",
+        active: false,
+      };
+      switch (partId) {
+        case "header":
+        case "tabs":
+          return tabs;
+        case "qualites":
+          tab.id = "qualites";
+          tab.label += "qualites";
+          break;
+        case "concept":
+          tab.id = "concept";
+          tab.label += "concept";
+          break;
+        case "pouvoirs":
+          tab.id = "pouvoirs";
+          tab.label += "pouvoirs";
+          break;
+        case "actions":
+          tab.id = "actions";
+          tab.label += "actions";
+          break;
+        case "notes":
+          tab.id = "notes";
+          tab.label += "notes";
+          break;
+      }
+      if (this.tabGroups[tabGroup] === tab.id) {
+        tab.cssClass += " active";
+        tab.active = true;
+      }
+      tabs[partId] = tab;
+      return tabs;
+    }, {});
+  }
+
+  /** @override */
+  async _preparePartContext(partId, context, options) {
+    await super._preparePartContext(partId, context, options);
+    switch (partId) {
+      case "qualites":
+        context.tab = context.tabs[partId];
+        break;
+      case "concept":
+        context.tab = context.tabs[partId];
+        break;
+      case "pouvoirs":
+        context.tab = context.tabs[partId];
+        break;
+      case "actions":
+        context.tab = context.tabs[partId];
+        break;
+      case "notes":
+        context.tab = context.tabs[partId];
+        break;
+    }
+    return context;
+  }
+
 
   /** @override */
   async _onDropItem(event, data) {
@@ -146,20 +260,27 @@ export default class EspritSheet extends CabinetActorSheet {
     });
   }
 
-  /** @override */
-  activateListeners(html) {
-    super.activateListeners(html);
 
-    html[0].querySelectorAll(".qualite-group").forEach((el) => el.addEventListener("click", this._onQualiteRoll.bind(this)));
-    html[0].querySelectorAll(".logo_action").forEach((el) => el.addEventListener("click", this._onActionRoll.bind(this)));
-
-    // Activate context menu
-    this._contextCabMenu(html);
+  /**
+   * Actions performed after a first render of the Application.
+   * Post-render steps are not awaited by the render process.
+   * @param {ApplicationRenderContext} context      Prepared context data
+   * @param {RenderOptions} options                 Provided render options
+   * @protected
+   */
+  async _onFirstRender(context, options) {
+    await super._onFirstRender(context, options);
+    this._createContextMenus();
   }
 
-  /** @inheritdoc */
-  _contextCabMenu(html) {
-    foundry.applications.ux.ContextMenu.implementation.create(this, html[0], ".cabinet-contextmenu", this._getEntryContextOptions(), { jQuery: false });
+  /* right-click context menus */
+  _createContextMenus() {
+    /** @fires {hookEvents:_getItemEntryContextOptions} */
+    this._createContextMenu(this._getItemEntryContextOptions, ".cabinet-contextmenu", {
+      fixed: true,
+      hookName: "EspritCabinetContext",
+      parentClassHooks: false,
+    });
   }
 
   /**

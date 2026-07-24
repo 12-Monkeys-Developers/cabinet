@@ -1,24 +1,24 @@
+import { SYSTEM } from "../../config/system.mjs"
 import CabinetActorSheet from "./actor.mjs"
 
 export default class CabinetSheet extends CabinetActorSheet {
-  // TODO A passer en AppV2 avant Foundry V16
-  static _warnedAppV1 = true
-
   /** @override */
   constructor(object, options = {}) {
     super(object, options)
     Hooks.on("updateActor", async (document, change, options, userId) => this.render())
   }
 
-  /** @inheritdoc */
-  static get defaultOptions() {
-    const options = super.defaultOptions
-    return Object.assign(options, {
+  static DEFAULT_OPTIONS = {
+    classes: ["sheet-body", "cab-sheet"],
+    position: {
       width: 750,
       height: 800,
-      tabs: [{ navSelector: ".tabs", contentSelector: ".sheet-body", initial: "details" }],
-    })
-  }
+    },
+    window: {
+      resizable: true,
+    },
+    dragDrop: [{ dragSelector: ".draggable", dropSelector: ".droppable" }],
+  };
 
   /**
    * Le type d'Actor qu'affiche cette Sheet
@@ -26,9 +26,24 @@ export default class CabinetSheet extends CabinetActorSheet {
    */
   static actorType = "cabinet"
 
+  static PARTS = {
+    header: {
+      template: `systems/${SYSTEM.id}/templates/sheets/partials/cabinet-header.hbs`,
+    },
+    details: {
+      template: `systems/${SYSTEM.id}/templates/sheets/partials/cabinet-details.hbs`,
+    },
+    description: {
+      template: `systems/${SYSTEM.id}/templates/sheets/partials/cabinet-description.hbs`,
+    },
+    notes: {
+      template: `systems/${SYSTEM.id}/templates/sheets/partials/tab-notes.hbs`,
+    },
+  };
+
   /** @override */
-  async getData(options) {
-    const context = await super.getData(options)
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
     context.esprits = this.actor.listeEsprits
     // Acquis par ordre alpha et mise en forme de la description
     context.acquis = this.actor.items
@@ -51,33 +66,110 @@ export default class CabinetSheet extends CabinetActorSheet {
       element.system.descriptionHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(element.system.description, { async: false })
     })
 
-    context.adversaireshtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.adversaires, { async: false })
-    context.contactshtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.contacts, { async: false })
+    context.adversairesHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.adversaires, { async: false })
+    context.contactsHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.contacts, { async: false })
     context.descriptionHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.description, { async: false })
-    context.noteshtml = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.notes, { async: false })
+    context.notesHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actor.system.notes, { async: false })
+
+    context.tabs = this._getTabs(["details", "description", "notes"]);
 
     return context
   }
 
-  /** @override */
-  activateListeners(html) {
-    super.activateListeners(html)
-
-    // Activate context menu
-    this._contextCabMenu(html)
+  /**
+   * Generates the data for the generic tab navigation template
+   * @param {string[]} parts An array of named template parts to render
+   * @returns {Record<string, Partial<ApplicationTab>>}
+   * @protected
+   */
+  _getTabs(parts) {
+    // If you have sub-tabs this is necessary to change
+    const tabGroup = "primary";
+    // Default tab for first time it's rendered this session
+    if (!this.tabGroups[tabGroup]) this.tabGroups[tabGroup] = "details";
+    return parts.reduce((tabs, partId) => {
+      const tab = {
+        cssClass: "",
+        group: tabGroup,
+        // Matches tab property to
+        id: "",
+        // FontAwesome Icon, if you so choose
+        icon: "",
+        // Run through localization
+        label: "CDM.cabinetsheet.tabs.",
+        active: false,
+      };
+      switch (partId) {
+        case "header":
+        case "tabs":
+          return tabs;
+        case "details":
+          tab.id = "details";
+          tab.label += "details";
+          break;
+        case "description":
+          tab.id = "description";
+          tab.label += "description";
+          break;
+        case "notes":
+          tab.id = "notes";
+          tab.label += "notes";
+          break;
+      }
+      if (this.tabGroups[tabGroup] === tab.id) {
+        tab.cssClass += " active";
+        tab.active = true;
+      }
+      tabs[partId] = tab;
+      return tabs;
+    }, {});
   }
 
-  /** @inheritdoc */
-  _contextCabMenu(html) {
-    foundry.applications.ux.ContextMenu.implementation.create(this, html[0], ".membre-contextmenu", this._getMembreEntryContextOptions(), { jQuery: false })
-    foundry.applications.ux.ContextMenu.implementation.create(this, html[0], ".corps-contextmenu", this._getCorpsEntryContextOptions(), { jQuery: false })
+  /** @override */
+  async _preparePartContext(partId, context, options) {
+    await super._preparePartContext(partId, context, options);
+    switch (partId) {
+      case "details":
+        context.tab = context.tabs[partId];
+        break;
+      case "description":
+        context.tab = context.tabs[partId];
+        break;
+      case "notes":
+        context.tab = context.tabs[partId];
+        break;
+    }
+    return context;
   }
 
   /**
-   * Retourne les context options du menu Membre
-   * @returns {object[]}
-   * @private
+   * Actions performed after a first render of the Application.
+   * Post-render steps are not awaited by the render process.
+   * @param {ApplicationRenderContext} context      Prepared context data
+   * @param {RenderOptions} options                 Provided render options
+   * @protected
    */
+  async _onFirstRender(context, options) {
+    await super._onFirstRender(context, options);
+    this._createContextMenus();
+  }
+
+  /* right-click context menus */
+  _createContextMenus() {
+    /** @fires {hookEvents:_getItemEntryContextOptions} */
+    this._createContextMenu(this._getMembreEntryContextOptions, ".membre-contextmenu", {
+      fixed: true,
+      hookName: "MembreEntryContext",
+      parentClassHooks: false,
+    });
+    this._createContextMenu(this._getCorpsEntryContextOptions, ".corps-contextmenu", {
+      fixed: true,
+      hookName: "CorpsContext",
+      parentClassHooks: false,
+    });
+  }
+
+  /* Context menu Membre*/
   _getMembreEntryContextOptions() {
     return [
       {
@@ -166,43 +258,6 @@ export default class CabinetSheet extends CabinetActorSheet {
     ]
   }
 
-  /** @override */
-  async _onDropActor(event, data) {
-    const actor = await fromUuid(data.uuid)
-    if (!["esprit", "corps"].includes(actor.type)) return false
-
-    const actorId = actor._id
-
-    // Drop d'esprit
-    if (actor.type === "esprit") {
-      this.actor.ajouterEsprit(actor)
-    }
-
-    // Drop d'un corps
-    if (actor.type === "corps") {
-      // S'il y a déjà un corps dans le cabinet
-      if (this.actor.system.corps) {
-        // Récupère le corps déjà dans le cabinet et casse le lien avec le cabinet
-        // Récupère le comédien s'il y en a
-        const corps = game.actors.get(this.actor.system.corps)
-        corps.update({ "system.cabinet": null })
-      }
-      // Ajout du nouveau corps dans le cabinet
-      await this.actor.update({ "system.corps": actorId })
-      // Ajout du lien du cabinet dans le corps
-      await actor.update({ "system.cabinet": this.actor._id })
-    }
-
-    this.render()
-  }
-
-  /** @override */
-  async _onDropItem(event, data) {
-    const item = await fromUuid(data.uuid)
-    if (["action", "arme", "armure", "corruption", "pouvoir"].includes(item.type)) return false
-    else return super._onDropItem(event, data)
-  }
-
   /**
    * Déplace un membre dans son jardin
    * @param {*} id
@@ -277,4 +332,73 @@ export default class CabinetSheet extends CabinetActorSheet {
     await this.actor.update({ "system.corps": null })
     this.render()
   }
+
+
+
+  
+  /* -------------------------------------------------- */
+  /*   DragDrop                                         */
+  /* -------------------------------------------------- */
+
+  /**
+   * Define whether a user is able to begin a dragstart workflow for a given drag selector.
+   * @param {string} selector       The candidate HTML selector for dragging.
+   * @returns {boolean}             Can the current user drag this selector?
+   * @protected
+   */
+  _canDragStart(selector) {
+    return this.actor.isUnlocked;
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Define whether a user is able to conclude a drag-and-drop workflow for a given drop selector.
+   * @param {string} selector       The candidate HTML selector for the drop target.
+   * @returns {boolean}             Can the current user drop on this selector?
+   * @protected
+   */
+  _canDragDrop(selector) {
+    return this.actor.isUnlocked;
+  }
+
+  /* -------------------------------------------------- */
+
+  async _onDropItem(event, item) {
+    if (["action", "arme", "armure", "corruption", "pouvoir"].includes(item.type)) return false
+    else return super._onDropItem(event, item);
+      }
+
+  /** @override */
+  async _onDropActor(event, actor) {
+    if (!["esprit", "corps"].includes(actor.type)) return false
+
+    const actorId = actor._id
+
+    // Drop d'esprit
+    if (actor.type === "esprit") {
+      this.actor.ajouterEsprit(actor)
+    }
+
+    // Drop d'un corps
+    if (actor.type === "corps") {
+      // S'il y a déjà un corps dans le cabinet
+      if (this.actor.system.corps) {
+        // Récupère le corps déjà dans le cabinet et casse le lien avec le cabinet
+        // Récupère le comédien s'il y en a
+        const corps = game.actors.get(this.actor.system.corps)
+        corps.update({ "system.cabinet": null })
+      }
+      // Ajout du nouveau corps dans le cabinet
+      await this.actor.update({ "system.corps": actorId })
+      // Ajout du lien du cabinet dans le corps
+      await actor.update({ "system.cabinet": this.actor._id })
+    }
+
+    this.render()
+  }
+
+
+  /* -------------------------------------------------- */
+
 }

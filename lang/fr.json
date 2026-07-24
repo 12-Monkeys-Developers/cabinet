@@ -17,6 +17,38 @@
     }
   },
   "CDM": {
+    "cabinetsheet": {
+      "tabs": {
+        "description": "Description",
+        "details": "Détails",
+        "notes": "Notes"
+      }
+    },
+    "corpssheet": {
+      "tabs": {
+        "combat": "Combat",
+        "details": "Détails",
+        "notes": "Notes",
+        "sante": "Santé"
+      }
+    },
+    "espritsheet": {
+      "tabs": {
+        "actions": "Actions",
+        "concept": "Concept",
+        "notes": "Notes",
+        "qualites": "Qualités",
+        "pouvoirs": "Pouvoirs"
+      }
+    },
+    "pnjsheet": {
+      "tabs": {
+        "combat": "Combat",
+        "details": "Détails",
+        "description": "Description",
+        "sante": "Santé"
+      }
+    },
     "QUALITE": {
       "courage": "Courage",
       "intellect": "Intellect",
@@ -220,7 +252,7 @@
     },
     "WARNING": {
       "actionReserveeComedien": "Votre esprit doit avoir le contrôle du corps pour réaliser cette action.",
-      "comedienInexistant": "Le comédien n'existe pas.", 
+      "comedienInexistant": "Le comédien n'existe pas.",
       "comedienPasEsprit": "Le comédien n'est pas un esprit.",
       "comedienPasDansCabinet": "Le comédien n'est pas dans le cabinet.",
       "comedienJardin": "Le comédien est dans le jardin.",
@@ -249,7 +281,7 @@
       "arbreVie": "Arbre de Vie"
     },
     "sidebar": {
-      "title":"Cabinet",
+      "title": "Cabinet",
       "system": "Système",
       "modules": "Modules",
       "support": "Support",
@@ -258,6 +290,5 @@
       "discordLaFonderie": "Discord de la Fonderie",
       "discordLaFonderieTooltip": "Rejoignez le serveur francophone dédié à Foundry VTT et son canal Cthulhu Hack"
     }
-
   }
 }
